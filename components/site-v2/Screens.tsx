@@ -4,12 +4,12 @@ import liveCapture from "@/content/site-v2/live-capture.json";
 
 /*
   The devices' screens. Where an app has the screen, it is a capture of the real app (Shot, from
-  scripts/site-v2-capture.mjs), the live console and the projector's class view among them. The rest
-  (the end of a lesson, a class's page, the director's report) is drawn here, laid out like the app
-  and tagged "Example"; each is replaced by a capture once the app has it.
+  scripts/site-v2-capture.mjs), the live console, the projector's class view, the end of a lesson and
+  the Library among them. The director's report is not in the app yet, so it is drawn here and tagged
+  "Example"; it is replaced by a capture once the app has it.
 
-  The drawn screens are pictures, so their titles are styled text, not headings: they never enter
-  the page's outline. Every screen renders in its final state; the motion layer sets the earlier states itself and
+  The drawn report is a picture, so its titles are styled text, not headings: they never enter the
+  page's outline. Every screen renders in its final state; the motion layer sets the earlier states itself and
   plays them through (the data-* hooks below), so without it each screen still reads complete.
 */
 
@@ -77,26 +77,6 @@ export function Shot({
   );
 }
 
-/** The teacher app's sidebar: its two places, Lessons and Library, one of them current. */
-function Side({ s, on }: { s: S; on: number }) {
-  return (
-    <aside className="scr-side">
-      <span className="scr-side__brand">
-        <Mark size={18} />
-        TeacherAid
-      </span>
-      <ul>
-        {s.console.nav.map((label, i) => (
-          <li key={label} className={i === on ? "is-on" : undefined}>
-            <span className="scr-dot" />
-            {label}
-          </li>
-        ))}
-      </ul>
-    </aside>
-  );
-}
-
 // One real lesson, captured beat by beat (scripts/site-v2-capture.mjs): the class joins, the lesson
 // starts, the question is sent, the answers come in, the time runs out and the answer is shown.
 const LIVE_BEATS = ["join1", "join2", "ready", "open1", "open2", "shown"] as const;
@@ -130,99 +110,6 @@ export function LiveFrames({ device, lang, sizes }: { device: "b" | "t"; lang: "
         </>
       )}
     </>
-  );
-}
-
-/** After End: the attendance for e-Dnevnik and the questions the class got wrong most. */
-export function EndScreen({ s }: { s: S }) {
-  const e = s.end;
-  return (
-    <div className="scr scr--console" data-end>
-      <Side s={s} on={1} />
-      <div className="scr-main scr-end">
-        <div className="scr-head">
-          <div>
-            <p className="scr-h3">{e.title}</p>
-            <small className="scr-sub">{e.course}</small>
-          </div>
-          <span className="scr-btn scr-btn--primary">{e.copy}</span>
-        </div>
-        <p className="scr-end__stats">
-          {e.stats.map((st) => (
-            <span key={st.label} data-end-stat>
-              <b data-end-n={st.n}>{st.n}</b>
-              {st.label}
-            </span>
-          ))}
-        </p>
-        <div className="scr-end__missed">
-          <p className="scr-h4">{e.missedTitle}</p>
-          <ol>
-            {e.missed.map((m) => (
-              <li key={m.text} data-end-row style={{ "--share": m.pct / 100 } as React.CSSProperties}>
-                <span className="scr-meter" data-end-fill />
-                <span>{m.text}</span>
-                <b>
-                  {m.pct}% {e.missedUnit}
-                </b>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <span className="scr-btn scr-btn--ghost scr-end__practice">{e.practice}</span>
-      </div>
-      <span className="scr-tag">{s.example}</span>
-    </div>
-  );
-}
-
-/** One class on one page: attendance per lesson, topics to go over, the anonymous questions. */
-export function ResultsScreen({ s }: { s: S }) {
-  const r = s.results;
-  return (
-    <div className="scr scr--console" data-results>
-      <Side s={s} on={1} />
-      <div className="scr-main scr-res">
-        <div className="scr-head">
-          <p className="scr-h3">{r.title}</p>
-        </div>
-        <div className="scr-res__chart">
-          <p className="scr-h4">{r.attendanceLabel}</p>
-          <span className="scr-res__bars">
-            {r.attendance.map((v, i) => (
-              <i key={i} data-res-bar style={{ "--v": v / 100 } as React.CSSProperties} />
-            ))}
-          </span>
-        </div>
-        <div className="scr-res__cols">
-          <div>
-            <p className="scr-h4">{r.weakTitle}</p>
-            <ol>
-              {r.weak.map((w) => (
-                <li key={w.topic} data-res-row style={{ "--share": w.pct / 100 } as React.CSSProperties}>
-                  <span className="scr-meter scr-meter--ok" data-res-fill />
-                  <span>{w.topic}</span>
-                  <b>
-                    {w.pct}% {r.weakUnit}
-                  </b>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div>
-            <p className="scr-h4">{r.askedTitle}</p>
-            <ul>
-              {r.asked.map((a) => (
-                <li key={a} data-res-row>
-                  {a}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-      <span className="scr-tag">{s.example}</span>
-    </div>
   );
 }
 

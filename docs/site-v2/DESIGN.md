@@ -77,12 +77,12 @@ well-run public building, set by a designer who cared.
 | `--line` | `oklch(88% 0.01 205)` | Hairlines |
 | `--deep` `#134785`, `--deep-hover` `#0F3B6F` | teacher app | The brand blue: main button, links, marks |
 | `--shadow` `#0A2347` | teacher app | Navy: words in the teacher chapter and on yellow |
-| `--ground-top` `#EEF2F7`, `--ground` `#E6EDF5`, `--panel` `#FFFFFF`, `--tint` `#E1EDFB` | teacher app | The teacher chapter and the drawn app screens |
+| `--ground-top` `#EEF2F7`, `--ground` `#E6EDF5`, `--panel` `#FFFFFF`, `--tint` `#E1EDFB` | teacher app | The teacher chapter and the drawn report's tag |
 | `--yellow` `#FFC83E`, `--yellow-deep` `#CEA034` | both apps | The live moment; the main button on the student blue |
 | `--on-teal-2` | `#4A5B74` | Secondary text in the teacher chapter |
 
-The teacher chapter and every drawn screen (`.scr`) set `--on-teal` to navy; elsewhere it is the
-white of words on the brand blue and on the student blue.
+The teacher chapter sets `--on-teal` to navy; elsewhere it is the white of words on the brand blue
+and on the student blue.
 
 Main button: brand blue fill with paper text on the light grounds; yellow fill with ink text on
 the student blue. One main button per viewport. Secondary actions are chevron links ("Погледнете како
@@ -103,21 +103,20 @@ the hero). Refresh them whenever an app changes:
     node scripts/site-v2-capture.mjs <teacher-preview-url> <student-app-url> <dir>
     python3 scripts/site-v2-screens.py <dir>
 
-- Real now: the teacher's Today (hero, opener) and a prepared lesson (Prepare); the student's
-  question (hero, the front of the stack), the scanner and the lesson it opens (Scan), and the
-  question, the locked-in answer, "Correct! +15" and the place in the quiz (Answer).
-- Still drawn, tagged "Example", because the teacher app has not built them yet: the live console
-  and the projected class view (In class), the end of a lesson (After class), a class's page
-  (Results). Each becomes a capture once the teacher app has it. The director's monthly report
-  is drawn too, as two A4 sheets, because the backend that sends it is not built.
+- Real now: the teacher's Lessons (hero, opener) and a prepared lesson (Prepare); one lesson played
+  beat by beat on the laptop and the board (In class); its end page, the students with their scores
+  (After class); the Library with the lesson among those held (Library); the student's question
+  (hero, the front of the stack), the scanner and the lesson it opens (Scan), and the question, the
+  locked-in answer, "Correct! +15" and the place in the quiz (Answer).
+- Still drawn, tagged "Example": only the director's monthly report, as two A4 sheets, because the
+  backend that sends it is not built.
 
 ### Devices (drawn in HTML and CSS)
 - **Laptop**: aluminium-tinted lid and base, 16:10 screen. Holds the teacher console.
 - **Board**: a wall screen, thin dark frame, 16:9. Holds the projected class view.
 - **Phone**: rounded body with an island, 9:19.5. Holds the student app (student chapter).
-- The live scene shows captures of the real apps. The screens the apps do not have yet are drawn:
-  they follow the real app layouts (teacher: white sidebar with Lessons and Library, as in the app)
-  and carry a small "Пример" label.
+- Every device shows captures of the real apps; only the director's report is drawn, with a small
+  "Пример" label.
 
 ## Motion
 
@@ -166,8 +165,8 @@ the hero). Refresh them whenever an app changes:
 | Build | Teacher chapter opener: ready before the bell | Morph to light blue |
 | Build | Prepare: plays once on arrival. The file and the line of emphasis land, the AI writes, the questions appear, one tap on Harder rewrites them | Light blue |
 | Climax | In class: pinned for three screens, on captures of one real lesson (the projector's class view on the board, the live console on the laptop; `scripts/site-v2-capture.mjs`). The class joins, the lesson starts, Send is pressed, the question flies from the laptop to the board, the answers come in as the time runs down, and when it is up both screens show the right answer. One caption per beat | Light blue |
-| Build | After class: plays once. Present, late and absent count in; the most-missed questions fill | Light blue to paper |
-| Build | Class results: plays once. Attendance bars grow, topics and anonymous questions arrive | Paper |
+| Build | After class: the real end page, the students with their scores, with Copy and Print | Light blue to paper |
+| Build | Library: the real Library, the lesson just held at the top of "My lessons" | Paper |
 | Build | Student opener: same phone, a different job (school Google or Microsoft sign-in) | Blue |
 | Build | Student, scan: plays once. The line sweeps the board's code, the check lands: present | Blue |
 | Climax | Student, answer: pinned for two and a half screens. The question lands with a timer, one tap answers, "Right +13" (10 and 3 for speed), then the class table, where "You" climbs from sixth to third | Blue |

@@ -293,35 +293,6 @@ export function Motion() {
               tl.to({}, { duration: 1.6 });
             }
 
-            /* After class: the attendance tiles count in and the most-missed questions fill. */
-            const end = document.querySelector<HTMLElement>("[data-end]");
-            if (end) {
-              const E = (sel: string) => Array.from(end.querySelectorAll<HTMLElement>(sel));
-              gsap.set(E("[data-end-stat]"), { y: 12, autoAlpha: 0 });
-              gsap.set(E("[data-end-row]"), { y: 10, autoAlpha: 0 });
-              gsap.set(E("[data-end-fill]"), { scaleX: 0 });
-              const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
-              tl.to(E("[data-end-stat]"), { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.1 });
-              E("[data-end-n]").forEach((b) => counter(tl, [b], 0, Number(b.dataset.endN), 0.9, 0.1));
-              tl.to(E("[data-end-row]"), { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.1 }, 0.5)
-                .to(E("[data-end-fill]"), { scaleX: (_, el) => parseFloat((el as HTMLElement).parentElement?.style.getPropertyValue("--share") ?? "0"), duration: 0.9, stagger: 0.1 }, 0.7);
-              ScrollTrigger.create({ trigger: end, start: "top 75%", once: true, onEnter: () => void tl.play() });
-            }
-
-            /* Results: the attendance bars grow, then the topics and the questions arrive. */
-            const results = document.querySelector<HTMLElement>("[data-results]");
-            if (results) {
-              const R = (sel: string) => Array.from(results.querySelectorAll<HTMLElement>(sel));
-              gsap.set(R("[data-res-bar]"), { scaleY: 0 });
-              gsap.set(R("[data-res-row]"), { y: 10, autoAlpha: 0 });
-              gsap.set(R("[data-res-fill]"), { scaleX: 0 });
-              const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
-              tl.to(R("[data-res-bar]"), { scaleY: (_, el) => parseFloat((el as HTMLElement).style.getPropertyValue("--v")), duration: 0.8, stagger: 0.05 })
-                .to(R("[data-res-row]"), { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.08 }, 0.4)
-                .to(R("[data-res-fill]"), { scaleX: (_, el) => parseFloat((el as HTMLElement).parentElement?.style.getPropertyValue("--share") ?? "0"), duration: 0.9, stagger: 0.1 }, 0.6);
-              ScrollTrigger.create({ trigger: results, start: "top 75%", once: true, onEnter: () => void tl.play() });
-            }
-
             /* Student, scan: once the phone is in view, the app's scanner gives way to the lesson
                it opens: in, with the classmates already there. Both are captures of the real app. */
             const scanIn = document.querySelector<HTMLElement>("[data-scan-in]");

@@ -10,7 +10,7 @@ import { Board, Laptop, Phone } from "./Devices";
 import { Motion } from "./Motion";
 import { Nav } from "./Nav";
 import { ReadMore } from "./ReadMore";
-import { EndScreen, LiveFrames, PhoneShot, ReportSheets, ResultsScreen, Shot } from "./Screens";
+import { LiveFrames, PhoneShot, ReportSheets, Shot } from "./Screens";
 
 // One icon per data fact, in the order they are written: the EU, the AI, staff access, retention.
 const FACT_ICONS = [GlobeHemisphereEastIcon, SparkleIcon, LockKeyIcon, ClockCounterClockwiseIcon];
@@ -220,16 +220,13 @@ export function SitePageV2({ t }: { t: SiteV2Dict }) {
                 <p className="body" data-reveal>
                   {t.after.body}
                 </p>
-                <p className="note" data-reveal>
-                  {t.after.practice}
-                </p>
                 <p className="note note--quiet" data-reveal>
                   {t.after.note}
                 </p>
               </div>
               <div className="split__media" data-reveal>
                 <Laptop label={s.alt.end}>
-                  <EndScreen s={s} />
+                  <Shot name="t-end" lang={t.lang} sizes="(max-width: 899px) 92vw, 640px" />
                 </Laptop>
               </div>
             </div>
@@ -253,7 +250,7 @@ export function SitePageV2({ t }: { t: SiteV2Dict }) {
             </div>
             <div className="split__media" data-reveal>
               <Laptop label={s.alt.results}>
-                <ResultsScreen s={s} />
+                <Shot name="t-library" lang={t.lang} sizes="(max-width: 899px) 92vw, 640px" />
               </Laptop>
             </div>
           </div>

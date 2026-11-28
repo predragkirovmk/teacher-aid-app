@@ -11,6 +11,8 @@
 // the lesson, sends the first question and lets the time run out. At each beat both screens are
 // captured (t-live-* on the laptop, b-live-* on the board), and where the question sits on each is
 // written to content/site-v2/live-capture.json, so the website can fly it from the laptop to the board.
+// The lesson then runs three more questions and ends: the end page (t-end) and the Library with the
+// lesson among those held (t-library) are the scenes "After class" and "Library".
 // The PNGs land in <out-dir>; scripts/site-v2-screens.py turns them into the site's WebP files.
 // Re-run both when an app's screens change.
 import { writeFileSync } from "node:fs";
@@ -116,6 +118,30 @@ async function lesson(ctx, p, locale) {
   await beat("open2", 41);
   await beat("shown", 50);
   await board.close();
+
+  // The rest of the lesson, for the scene "After class": three more questions, each left to run out,
+  // then End. The end page lists the students with their scores; the Library keeps the lesson.
+  const next = p.locator(".qpanel").getByRole("button", { name: en ? "Send the next question" : "Испрати го следното прашање" });
+  let t = 50;
+  for (let i = 0; i < 3; i++) {
+    await next.click();
+    for (let k = 0; k < 15 && !(await next.count()); k++) {
+      t += 10;
+      await ctx.clock.setFixedTime(T0 + t * 1000);
+      await p.waitForTimeout(700);
+    }
+  }
+  await p.getByRole("button", { name: en ? "End the lesson" : "Заврши го часот" }).first().click();
+  await p.getByRole("button", { name: en ? "Yes, end the lesson" : "Да, заврши го часот" }).click();
+  await p.locator(".att__table").waitFor();
+  await p.addStyleTag({ content: HIDE });
+  await p.waitForTimeout(1500);
+  await p.screenshot({ path: `${out}/t-end-${locale}.png` });
+  await p.goto(`${teacherUrl}/teacher/library`, { waitUntil: "networkidle" });
+  await p.addStyleTag({ content: HIDE });
+  await p.waitForTimeout(1500);
+  await p.screenshot({ path: `${out}/t-library-${locale}.png` });
+
   const box = ({ x, y, w, h }) => ({ x, y, w, h });
   return { question: to.text, from: box(from), send: box(press), to: { ...box(to), size: to.size, weight: to.weight, line: to.line, tracking: to.tracking } };
 }

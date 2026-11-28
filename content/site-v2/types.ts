@@ -40,7 +40,7 @@ export type SiteV2Dict = {
   prepare: Scene & { refineLabel: string; refinements: string[]; kinds: string };
   /** The pinned sync scene: one caption per beat (join, send, answers, reveal). */
   live: Scene & { steps: string[]; join: string; anonymous: string };
-  after: Scene & { practice: string; note: string };
+  after: Scene & { note: string };
   results: Scene;
   /** The student chapter: the opener, joining by scan, and the pinned answer scene. */
   student: { label: string; title: string; body: string };
@@ -78,28 +78,6 @@ export type SiteV2Dict = {
       scan: string;
       answer: string;
       report: string;
-    };
-    /** The teacher app's sidebar, for the screens that are still drawn. */
-    console: { nav: string[] };
-    end: {
-      title: string;
-      course: string;
-      stats: { n: string; label: string }[];
-      copy: string;
-      missedTitle: string;
-      missed: { text: string; pct: number }[];
-      missedUnit: string;
-      practice: string;
-    };
-    results: {
-      title: string;
-      attendanceLabel: string;
-      attendance: number[];
-      weakTitle: string;
-      weak: { topic: string; pct: number }[];
-      weakUnit: string;
-      askedTitle: string;
-      asked: string[];
     };
     /** The director's monthly PDF: page one to forward, page two for the director only. */
     report: {
