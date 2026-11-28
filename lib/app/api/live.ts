@@ -26,6 +26,9 @@ type Options = {
   keepalive?: boolean;
 };
 
+/** The page's path is how the API tells /app from /teacher in a browser signed in as both; see lib/teacher/api/live.ts. */
+const REFERRER_POLICY: ReferrerPolicy = "no-referrer-when-downgrade";
+
 async function request<T>(method: string, path: string, { query, body, keepalive }: Options = {}): Promise<T> {
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries(query ?? {})) if (v !== undefined) params.set(k, v);
@@ -45,7 +48,7 @@ async function request<T>(method: string, path: string, { query, body, keepalive
   const timer = setTimeout(() => abort.abort(), TIMEOUT_MS);
   let res: Response;
   try {
-    res = await fetch(url, { method, headers, body: payload, credentials: "include", signal: abort.signal, keepalive });
+    res = await fetch(url, { method, headers, body: payload, credentials: "include", referrerPolicy: REFERRER_POLICY, signal: abort.signal, keepalive });
   } catch (e) {
     // Offline, blocked, refused or timed out: the app treats them alike.
     throw new ApiError("network", { cause: e });
