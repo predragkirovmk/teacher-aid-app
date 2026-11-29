@@ -1800,3 +1800,54 @@ test.describe("privacy and consent", () => {
     expect((await serverState(request)).calls).not.toContain("POST /auth/logout");
   });
 });
+
+/**
+ * A browser signed in to both apps holds both session cookies, and on the calls both apps make (/me, /auth/logout, /realtime)
+ * the real API picks one by the path in the Referer: /app/... is the student, /teacher/... the teacher, and a bare origin is
+ * read as the teacher (lib/referrer.ts). The app and the fake API are on different ports, so these are cross-origin calls,
+ * as in production, and the Referer is the one the browser itself sent.
+ */
+test.describe("the page's address the API is told", () => {
+  const referers = async (request: import("@playwright/test").APIRequestContext) =>
+    ((await (await request.get(`${API}/__control/state`)).json()) as { referers: Record<string, string> }).referers;
+
+  test("a call from the student app carries the /app path, not only the origin", async ({ page, request }) => {
+    await page.goto("/app");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Live");
+    const origin = new URL(page.url()).origin;
+    expect((await referers(request))["GET /me"]).toBe(`${origin}/app`);
+  });
+
+  test("the lesson's event stream carries the /app path too, which a fetch's own policy cannot give it", async ({ page, request }) => {
+    await page.goto("/app/checkin/LIVE-7B");
+    await expect(page).toHaveURL(/\/app\/play\/LIVE-7B$/);
+    await expect.poll(async () => (await (await request.get(`${API}/__control/state`)).json()).streams).toBeGreaterThan(0);
+    const origin = new URL(page.url()).origin;
+    expect((await referers(request))["GET /realtime"]).toMatch(new RegExp(`^${origin}/app/`));
+  });
+
+  test("signing out carries the /app path, so the API ends the student's session and not the teacher's", async ({ page, request }) => {
+    await page.goto("/app/profile");
+    await expect(page.locator(".profile__name")).toContainText("Live Student");
+    await page.getByRole("main").getByRole("button", { name: mk.t("drawer.logout") }).click();
+    await page.getByRole("dialog", { name: mk.t("confirm.logout") }).getByRole("button", { name: mk.t("drawer.logout") }).click();
+    await expect(page).toHaveURL(/\/app\/welcome$/);
+    expect((await referers(request))["POST /auth/logout"]).toBe(`${new URL(page.url()).origin}/app/profile`);
+  });
+
+  test.describe("signing in", () => {
+    test.use({ allowConsoleErrors: [/Failed to load resource: the server responded with a status of 401/] });
+
+    test("the provider's page is told the site and nothing of the page the student was on", async ({ page, request }) => {
+      expect((await request.post(`${API}/__control/signed-out`)).ok()).toBe(true);
+      await page.goto("/app/welcome?next=%2Fapp%2Fcheckin%2FLIVE-7B");
+      await page.getByRole("button", { name: mk.t("signin.google") }).click();
+      await expect(page.getByRole("heading", { name: "Google sign-in" })).toBeVisible();
+      const told = (await referers(request))["GET /__provider/google"];
+      expect(told).toBe(`http://localhost:${process.env.E2E_PORT ?? 3102}/`);
+      expect(told).not.toContain("LIVE-7B");
+      // The call that started it went to the API, which may read the path.
+      expect((await referers(request))["POST /auth/student/start"]).toMatch(/\/app\/welcome\?next=/);
+    });
+  });
+});

@@ -8,6 +8,7 @@ import type { AuthProvider } from "@/lib/app/api/types";
 import { errorKey, hasKey, useT, type TFn } from "@/lib/app/i18n";
 import { PROVIDERS, welcomeUrl } from "@/lib/app/signin";
 import { ProviderMark } from "./ProviderMark";
+import { leaveForProvider } from "@/lib/referrer";
 
 /** What the screen says about a sign-in that did not work: a title and a line where the app has both, else the one line for the code. */
 function problemCopy(t: TFn, code: ApiErrorCode): { title: string | null; body: string } {
@@ -59,7 +60,7 @@ export function SignIn({ next, error, onTry }: { next: () => string | null; erro
     try {
       const redirect = await startSignIn({ provider, returnTo: welcomeUrl(next() ?? undefined) });
       // The provider's own page takes over; it brings the student back here.
-      window.location.assign(redirect.url);
+      leaveForProvider(redirect.url);
     } catch (err) {
       setFailed(toApiError(err).code);
       setBusy(null);

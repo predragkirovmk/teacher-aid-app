@@ -3,6 +3,7 @@ import { apiBase } from "./config";
 import { ApiError, parseErrorResponse } from "./errors";
 import { checkDraft, checkLesson } from "./shape";
 import { connectSse } from "./sse";
+import { API_REFERRER_POLICY } from "@/lib/referrer";
 import {
   CLASS_EVENT_TYPES,
   CONSOLE_EVENT_TYPES,
@@ -55,14 +56,6 @@ type Options = {
   signal?: AbortSignal;
 };
 
-/**
- * Both apps live on one origin and share the API's session cookie, so a browser signed in as a teacher sends that cookie
- * from /app too. The page's path is how the API tells the two apps apart, and the site's default policy
- * (strict-origin-when-cross-origin) cuts it off on a call to the API's own origin. Over https the API gets the full address;
- * never over http.
- */
-const REFERRER_POLICY: ReferrerPolicy = "no-referrer-when-downgrade";
-
 async function request<T>(method: string, path: string, { body, timeout = TIMEOUT_MS, keepalive, signal }: Options = {}): Promise<T> {
   const headers: Record<string, string> = { Accept: "application/json" };
   let payload: BodyInit | undefined;
@@ -82,7 +75,7 @@ async function request<T>(method: string, path: string, { body, timeout = TIMEOU
   else signal?.addEventListener("abort", stop, { once: true });
   let res: Response;
   try {
-    res = await fetch(`${apiBase}${path}`, { method, headers, body: payload, credentials: "include", referrerPolicy: REFERRER_POLICY, keepalive: keep, signal: abort.signal });
+    res = await fetch(`${apiBase}${path}`, { method, headers, body: payload, credentials: "include", referrerPolicy: API_REFERRER_POLICY, keepalive: keep, signal: abort.signal });
   } catch (e) {
     // Offline, blocked, refused or timed out: the app treats them alike.
     throw new ApiError("network", { cause: e });

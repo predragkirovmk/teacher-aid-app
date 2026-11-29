@@ -71,3 +71,16 @@ test("robots.txt shuts every crawler out", async ({ request }) => {
   expect(res.status()).toBe(200);
   expect(await res.text()).toBe("User-Agent: *\nDisallow: /\n");
 });
+
+test("the two apps' pages send their path to the API; everything else keeps the site's strict policy", async ({ request }) => {
+  // The API reads the path to tell the student from the teacher, and the realtime streams can only send what the page allows
+  // (lib/referrer.ts). A later header for the same path wins in Next, so this asks the built server, not the config.
+  for (const path of ["/app", "/app/checkin/LIVE-7B", "/app/play/LIVE-7B", "/teacher", "/teacher/live/s-1"]) {
+    const res = await request.get(path, { maxRedirects: 0 });
+    expect(res.headers()["referrer-policy"], path).toBe("no-referrer-when-downgrade");
+  }
+  for (const path of ["/robots.txt", "/icon.svg", "/app-sw.js", "/teacher-sw.js", "/teacher.webmanifest"]) {
+    const res = await request.get(path, { maxRedirects: 0 });
+    expect(res.headers()["referrer-policy"], path).toBe("strict-origin-when-cross-origin");
+  }
+});

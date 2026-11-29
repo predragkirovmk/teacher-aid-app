@@ -15,6 +15,7 @@ import { PageTitle } from "./PageTitle";
 import { Problem } from "./Problem";
 import { ProviderMark } from "./ProviderMark";
 import { SegGlide } from "./SegGlide";
+import { leaveForProvider } from "@/lib/referrer";
 
 /* eslint-disable @typescript-eslint/no-require-imports */
 /**
@@ -116,7 +117,7 @@ export function SignIn() {
       // Only the provider's own https address, or in the demo a page of this app: never a `javascript:` address.
       if (!isSafeRedirect(redirect?.url)) throw new ApiError("invalid_response");
       // The provider's own page takes over; it brings the teacher back here.
-      window.location.assign(redirect.url);
+      leaveForProvider(redirect.url);
     } catch (e) {
       setFailed(toApiError(e));
       setBusy(null);
