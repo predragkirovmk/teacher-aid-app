@@ -1439,6 +1439,8 @@ test.describe("alerts and push", () => {
     test("signed in elsewhere is the full screen at once, with no request to be refused first", async ({ page, request }) => {
       await page.goto("/app");
       await expect(page.getByRole("heading", { level: 1 })).toContainText("Live");
+      // The word comes on the student's channel, so it is sent once the link is open, as the alert tests above wait for it.
+      await expect.poll(async () => ((await (await request.get(`${API}/__control/state`)).json()) as { streams: number }).streams).toBe(1);
       await control(request, "session/elsewhere");
       await expect(page.getByRole("alert").filter({ hasText: mk.t("elsewhere.title") })).toBeVisible();
     });
@@ -1826,17 +1828,23 @@ test.describe("the page's address the API is told", () => {
     expect((await referers(request))["GET /realtime"]).toMatch(new RegExp(`^${origin}/app/`));
   });
 
-  test("signing out carries the /app path, so the API ends the student's session and not the teacher's", async ({ page, request }) => {
-    await page.goto("/app/profile");
-    await expect(page.locator(".profile__name")).toContainText("Live Student");
-    await page.getByRole("main").getByRole("button", { name: mk.t("drawer.logout") }).click();
-    await page.getByRole("dialog", { name: mk.t("confirm.logout") }).getByRole("button", { name: mk.t("drawer.logout") }).click();
-    await expect(page).toHaveURL(/\/app\/welcome$/);
-    expect((await referers(request))["POST /auth/logout"]).toBe(`${new URL(page.url()).origin}/app/profile`);
+  test.describe("signing out", () => {
+    // Once signed out, the screen's own calls are refused, as in the sign-out test above.
+    test.use({ allowConsoleErrors: [/Failed to load resource: the server responded with a status of 401/] });
+
+    test("signing out carries the /app path, so the API ends the student's session and not the teacher's", async ({ page, request }) => {
+      await page.goto("/app/profile");
+      await expect(page.locator(".profile__name")).toContainText("Live Student");
+      await page.getByRole("main").getByRole("button", { name: mk.t("drawer.logout") }).click();
+      await page.getByRole("dialog", { name: mk.t("confirm.logout") }).getByRole("button", { name: mk.t("drawer.logout") }).click();
+      await expect(page).toHaveURL(/\/app\/welcome$/);
+      expect((await referers(request))["POST /auth/logout"]).toBe(`${new URL(page.url()).origin}/app/profile`);
+    });
   });
 
   test.describe("signing in", () => {
-    test.use({ allowConsoleErrors: [/Failed to load resource: the server responded with a status of 401/] });
+    // Signed out, the app's first call is refused; the fake provider's page has no icon. The sign-in tests above allow the same.
+    test.use({ allowConsoleErrors: [/Failed to load resource: the server responded with a status of (401|404)/] });
 
     test("the provider's page is told the site and nothing of the page the student was on", async ({ page, request }) => {
       expect((await request.post(`${API}/__control/signed-out`)).ok()).toBe(true);
