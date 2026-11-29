@@ -3,6 +3,7 @@ import { apiBase } from "./config";
 import { ApiError, parseErrorResponse } from "./errors";
 import { checkDraft, checkLesson } from "./shape";
 import { connectSse } from "./sse";
+import { API_REFERRER_POLICY } from "@/lib/referrer";
 import {
   CLASS_EVENT_TYPES,
   CONSOLE_EVENT_TYPES,
@@ -74,7 +75,7 @@ async function request<T>(method: string, path: string, { body, timeout = TIMEOU
   else signal?.addEventListener("abort", stop, { once: true });
   let res: Response;
   try {
-    res = await fetch(`${apiBase}${path}`, { method, headers, body: payload, credentials: "include", keepalive: keep, signal: abort.signal });
+    res = await fetch(`${apiBase}${path}`, { method, headers, body: payload, credentials: "include", referrerPolicy: API_REFERRER_POLICY, keepalive: keep, signal: abort.signal });
   } catch (e) {
     // Offline, blocked, refused or timed out: the app treats them alike.
     throw new ApiError("network", { cause: e });

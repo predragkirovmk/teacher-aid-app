@@ -126,6 +126,7 @@ describe("the lesson job endpoints (F-03, F-04, BR-LES-08)", () => {
     await api.listLessons();
     for (const c of calls) {
       expect(c.init.credentials).toBe("include");
+      expect(c.init.referrerPolicy).toBe("no-referrer-when-downgrade");
       expect((c.init.headers as Record<string, string>).Accept).toBe("application/json");
     }
   });

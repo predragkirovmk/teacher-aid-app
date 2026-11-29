@@ -3,6 +3,7 @@ import { ApiError, parseErrorResponse } from "./errors";
 import { apiBase } from "./config";
 import * as wire from "./wire";
 import type { Id, LeaderboardScope } from "./types";
+import { API_REFERRER_POLICY } from "@/lib/referrer";
 
 /**
  * The live adapter: fetch against NEXT_PUBLIC_API_URL under `/api/v1`, errors parsed into stable
@@ -45,7 +46,7 @@ async function request<T>(method: string, path: string, { query, body, keepalive
   const timer = setTimeout(() => abort.abort(), TIMEOUT_MS);
   let res: Response;
   try {
-    res = await fetch(url, { method, headers, body: payload, credentials: "include", signal: abort.signal, keepalive });
+    res = await fetch(url, { method, headers, body: payload, credentials: "include", referrerPolicy: API_REFERRER_POLICY, signal: abort.signal, keepalive });
   } catch (e) {
     // Offline, blocked, refused or timed out: the app treats them alike.
     throw new ApiError("network", { cause: e });

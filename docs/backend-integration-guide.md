@@ -109,6 +109,15 @@ apps list the API callback, and Supabase Auth is not used at all.
 - **A student has one sign-in at a time.** A new student sign-in revokes the older ones; the older one's next request is
   `401 signed_in_elsewhere`, and its open stream gets `signed_in_elsewhere` on `student.{id}` and is closed.
 - `POST /auth/logout` deletes the row, clears the cookie, answers `204`.
+- **One browser signed in to both apps** (as built, 2026-11-29). There are two cookies, both host-only on
+  `api.teacheraid.education`: `ta_t` the teacher's, `ta_s` the student's, and a browser signed in to both sends both on
+  every call. A path that belongs to one app reads that app's cookie (`/lessons`, `/library`, `/sessions/{id}` the
+  teacher's; `/me/...`, `/sessions/join` and a student's session calls the student's). The shared paths, `/me`,
+  `/auth/logout` and `/realtime`, read the path in the `Referer`: `/app/...` is the student, `/teacher/...` the teacher;
+  with no path they fall back to the cookies, the teacher first. The app sends the path: each fetch sets
+  `referrerPolicy: "no-referrer-when-downgrade"` and the pages of `/app` and `/teacher` carry the same `Referrer-Policy`,
+  for the streams, whose `EventSource` cannot set one (`lib/referrer.ts`, `next.config.ts`). The sign-in providers still
+  get the origin alone. A change to any of this on either side breaks a browser that is signed in to both.
 
 ## 4. Data
 

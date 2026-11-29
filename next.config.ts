@@ -70,6 +70,11 @@ const LIVE_PATHS = [
   "robots\\.txt$",
 ].join("|");
 
+// The two apps' pages, unlike the website, send their full address to another origin over https. The API reads the path to
+// tell the student from the teacher, and the realtime streams (EventSource) can only send what the page's policy allows; the
+// sign-in providers still get the origin alone. The why is in lib/referrer.ts; a later header for the same path wins in Next.
+const APP_REFERRER_POLICY = "no-referrer-when-downgrade";
+
 const nextConfig: NextConfig = {
   // The live-mode smoke test builds beside the mock build, which would otherwise share .next.
   distDir: process.env.NEXT_DIST_DIR || ".next",
@@ -119,15 +124,21 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // The teacher app: pictures from the API's origin (live) or from the demo (mock), and no others.
+        // The teacher app: pictures from the API's origin (live) or from the demo (mock), and no others. Its pages send their
+        // path to the API, which reads it to tell the teacher from the student (lib/referrer.ts).
         source: "/teacher/:path*",
-        headers: [{ key: "Content-Security-Policy", value: teacherCsp }],
+        headers: [
+          { key: "Content-Security-Policy", value: teacherCsp },
+          { key: "Referrer-Policy", value: APP_REFERRER_POLICY },
+        ],
       },
       {
-        // The student app scans class QR codes, so it alone may use the camera.
+        // The student app scans class QR codes, so it alone may use the camera. Its pages send their path to the API, as the
+        // teacher app's do.
         source: "/app/:path*",
         headers: [
           { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=(), browsing-topics=()" },
+          { key: "Referrer-Policy", value: APP_REFERRER_POLICY },
         ],
       },
       {

@@ -296,6 +296,11 @@ const initial = () => ({
   tokenExpired: false,
   /** Every request the server saw, as "METHOD path", for a test to look at. */
   calls: [] as string[],
+  /**
+   * The Referer of the last request of each kind, by "METHOD path" ("" when it came with none). The real API reads its path to
+   * tell the student from the teacher on the calls both apps make (lib/referrer.ts); the provider's page should get the origin alone.
+   */
+  referers: {} as Record<string, string>,
   /** The last body of each write, by "METHOD path". */
   bodies: {} as Record<string, unknown>,
   /** The query string of the last call of each "METHOD path". */
@@ -929,6 +934,7 @@ async function route(req: IncomingMessage, res: ServerResponse) {
   // The identity provider's own page, as far as a browser test needs one: three accounts to choose from (EC-AUTH-02, -09, -10).
   const providerPage = /^\/__provider\/(google|microsoft)$/.exec(path);
   if (providerPage) {
+    state.referers[`${method} ${path}`] = req.headers.referer ?? "";
     const name = providerPage[1] === "google" ? "Google" : "Microsoft";
     const back = encodeURIComponent(url.searchParams.get("return_to") ?? "/app");
     const link = (account: string, label: string) =>
@@ -954,6 +960,7 @@ async function route(req: IncomingMessage, res: ServerResponse) {
   const api = path.slice("/api/v1".length);
   state.calls.push(`${method} ${api}`);
   state.queries[`${method} ${api}`] = url.search;
+  state.referers[`${method} ${api}`] = req.headers.referer ?? "";
 
   if (method === "POST" && api === "/auth/student/start") {
     const body = (await readJson(req)) as { provider?: string; return_to?: string } | undefined;
