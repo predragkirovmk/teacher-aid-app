@@ -55,25 +55,27 @@ export function Toc({ label, items, sources }: { label: string; items: Item[]; s
   }, [active]);
 
   return (
-    <details className="toc" ref={box} data-rise>
-      <summary>{label}</summary>
-      <nav aria-label={label}>
-        <span className="toc__mark" ref={mark} aria-hidden="true" />
-        <ol ref={list}>
-          {all.map((i, n) => (
-            <li key={i.id}>
-              <a href={`#${i.id}`} aria-current={active === i.id ? "location" : undefined}>
-                {i === sources ? null : (
-                  <span className="toc__n" aria-hidden="true">
-                    {String(n + 1).padStart(2, "0")}
-                  </span>
-                )}
-                {i.title}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-    </details>
+    <div className="toc-rail">
+      <details className="toc" ref={box} data-rise>
+        <summary>{label}</summary>
+        <nav aria-label={label}>
+          <span className="toc__mark" ref={mark} aria-hidden="true" />
+          <ol ref={list}>
+            {all.map((i, n) => (
+              <li key={i.id}>
+                <a href={`#${i.id}`} aria-current={active === i.id ? "location" : undefined}>
+                  {i === sources ? null : (
+                    <span className="toc__n" aria-hidden="true">
+                      {String(n + 1).padStart(2, "0")}
+                    </span>
+                  )}
+                  {i.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </details>
+    </div>
   );
 }
