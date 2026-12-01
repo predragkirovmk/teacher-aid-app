@@ -87,7 +87,7 @@ export const mentimeterMk: ArticleDict = {
         "Не правите слајдови: ја ставате лекцијата и прашањата се готови, со точните одговори и кратко објаснување.",
         "Ништо не стигнува до учениците додека вие не го прегледате.",
         "Присуството е готово со едно скенирање, без прозивка.",
-        "На крајот на часот го имате списокот за е-Дневник и прашањата на кои класот најмногу грешеше.",
+        "На крајот на часот го имате списокот за е-Дневник, секој ученик со својот резултат.",
         "Директорот секој месец добива извештај, без имиња на ученици.",
       ],
     },
@@ -182,7 +182,7 @@ export const mentimeterEn: ArticleDict = {
         "You make no slides: you add the lesson and the questions are ready, with the right answers and a short explanation.",
         "Nothing reaches your students until you have checked it.",
         "Attendance is one scan, with no roll call.",
-        "At the end of class you have the list for e-Dnevnik and the questions the class got wrong most.",
+        "At the end of class you have the list for e-Dnevnik, each student with their score.",
         "The director gets a report every month, with no student names.",
       ],
     },
@@ -240,7 +240,7 @@ export const waygroundMk: ArticleDict = {
           },
           {
             label: "За дома",
-            cells: ["Вежби од она што класот го згреши, ако сакате да ги испратите", "Да, задачи што учениците ги решаваат со свое темпо"],
+            cells: ["Нема: TeacherAid е за часот во училницата", "Да, задачи што учениците ги решаваат со свое темпо"],
           },
           {
             label: "Присуство",
@@ -275,9 +275,9 @@ export const waygroundMk: ArticleDict = {
       paras: ["Кога сакате една алатка за часот во училницата:"],
       list: [
         "Прашањата се од вашиот материјал, на македонски, а вие ги прегледувате пред да стигнат до учениците.",
-        "Прашањето е на таблата и на секој телефон истовремено, со тајмер, а вие го откривате точниот одговор пред целиот клас.",
+        "Прашањето е на таблата и на секој телефон истовремено, со тајмер, а штом сите ќе одговорат или ќе истече времето, точниот одговор се појавува пред целиот клас.",
         "Присуството е готово со едно скенирање, без прозивка.",
-        "На крајот на часот го имате списокот за е-Дневник и прашањата на кои класот најмногу грешеше.",
+        "На крајот на часот го имате списокот за е-Дневник, секој ученик со својот резултат.",
         "Директорот секој месец добива извештај, без имиња на ученици.",
       ],
     },
@@ -339,7 +339,7 @@ export const waygroundEn: ArticleDict = {
           },
           {
             label: "Homework",
-            cells: ["Practice on what the class got wrong, if you choose to send it", "Yes, activities students do at their own pace"],
+            cells: ["No: TeacherAid is for the lesson in the classroom", "Yes, activities students do at their own pace"],
           },
           {
             label: "Attendance",
@@ -374,9 +374,9 @@ export const waygroundEn: ArticleDict = {
       paras: ["When you want one tool for the lesson in the classroom:"],
       list: [
         "The questions come from your own material, in Macedonian, and you check them before they reach your students.",
-        "The question is on the board and on every phone at once, with a timer, and you reveal the right answer to the whole class.",
+        "The question is on the board and on every phone at once, with a timer, and once everyone has answered or the time is up, the right answer shows to the whole class.",
         "Attendance is one scan, with no roll call.",
-        "At the end of class you have the list for e-Dnevnik and the questions the class got wrong most.",
+        "At the end of class you have the list for e-Dnevnik, each student with their score.",
         "The director gets a report every month, with no student names.",
       ],
     },
@@ -443,7 +443,7 @@ export const formsMk: ArticleDict = {
           {
             label: "Резултати",
             cells: [
-              "Прашањата на кои класот најмногу грешеше, и страница за секој клас",
+              "Секој ученик со својот резултат, на пример „3 од 4“ точни",
               "Резиме: прашања што најчесто се грешат, просек, медијана и распон на поените",
             ],
           },
@@ -473,7 +473,7 @@ export const formsMk: ArticleDict = {
       list: [
         "Не пишувате прашања: ја ставате лекцијата и тие се готови, а вие ги прегледувате.",
         "Целиот клас одговара истовремено, а вие веднаш гледате кој разбрал.",
-        "Го откривате точниот одговор пред целиот клас и разговарате за најчестата грешка додека сите се таму.",
+        "Штом сите ќе одговорат или ќе истече времето, точниот одговор е на таблата пред целиот клас, па разговарате за грешката додека сите се таму.",
         "Присуството е готово со едно скенирање и не може да се пополни од дома.",
         "На крајот на часот го имате списокот за е-Дневник.",
       ],
@@ -538,7 +538,7 @@ export const formsEn: ArticleDict = {
           {
             label: "Results",
             cells: [
-              "The questions the class got wrong most, and a page for each class",
+              "Each student with their score, such as \"3 of 4\" right",
               "A summary: frequently missed questions, the average, median and range of scores",
             ],
           },
@@ -568,7 +568,7 @@ export const formsEn: ArticleDict = {
       list: [
         "You write no questions: you add the lesson and they are ready, and you check them.",
         "The whole class answers at once, and you see at once who understood.",
-        "You reveal the right answer to the whole class and talk about the most common mistake while everyone is there.",
+        "Once everyone has answered or the time is up, the right answer is on the board for the whole class, so you talk about the mistake while everyone is there.",
         "Attendance is one scan and cannot be filled in from home.",
         "At the end of class you have the list for e-Dnevnik.",
       ],
@@ -653,8 +653,8 @@ export const quizMk: ArticleDict = {
         "TeacherAid подготвува пет до осум прашања, со точните одговори и кратко објаснување, на македонски.",
         "Со едно копче ги менувате: полесно, потешко, повеќе прашања или пократки тајмери.",
         "Ги прегледувате. Ништо не стигнува до учениците пред тоа.",
-        "Во час, со еден клик прашањето е на таблата и на секој телефон, а вие го откривате точниот одговор пред целиот клас.",
-        "По часот ги гледате прашањата на кои класот најмногу грешеше и, ако сакате, му праќате вежби од нив.",
+        "Во час, со еден клик прашањето е на таблата и на секој телефон, а штом сите ќе одговорат или ќе истече времето, точниот одговор се појавува пред целиот клас.",
+        "По часот го имате списокот на учениците, секој со својот резултат, а лекцијата останува во Библиотеката за следниот пат.",
       ],
     },
   ],
@@ -736,8 +736,8 @@ export const quizEn: ArticleDict = {
         "TeacherAid prepares five to eight questions, with the right answers and a short explanation, in Macedonian.",
         "One button changes them: easier, harder, more questions or shorter timers.",
         "You check them. Nothing reaches your students before that.",
-        "In class, one click puts the question on the board and on every phone, and you reveal the right answer to the whole class.",
-        "After class you see the questions the class got wrong most and, if you like, send the class practice on them.",
+        "In class, one click puts the question on the board and on every phone, and once everyone has answered or the time is up, the right answer shows to the whole class.",
+        "After class you have the list of students, each with their score, and the lesson stays in your Library for next time.",
       ],
     },
   ],
@@ -781,7 +781,7 @@ export const attendanceMk: ArticleDict = {
         "Ученикот го скенира со камерата на телефонот. Најавен е со училишната Google или Microsoft сметка, па не пишува ништо.",
         "Запишан е како присутен, без прозивка.",
         "Кодот се менува на секои 30 секунди.",
-        "Кога ќе притиснете Крај, го добивате целиот список: присутни, задоцнети и отсутни, подготвен за препишување во е-Дневник.",
+        "Кога ќе притиснете Крај, го добивате списокот на учениците што го скенирале кодот, по азбучен ред, подготвен за препишување во е-Дневник. Кој не е на списокот, не го скенирал кодот.",
       ],
     },
     {
@@ -797,7 +797,7 @@ export const attendanceMk: ArticleDict = {
       items: [
         {
           q: "Што ако ученик нема телефон?",
-          a: ["Наставникот го менува присуството од својата страна. Прашањата се на таблата, па ученикот го следи часот и без телефон."],
+          a: ["Нема да биде на списокот, па присуството му го запишувате сами во е-Дневник. Прашањата се на таблата, па ученикот го следи часот и без телефон."],
         },
         {
           q: "Дали треба интернет?",
@@ -851,7 +851,7 @@ export const attendanceEn: ArticleDict = {
         "The student scans it with the phone's camera. They are signed in with the school Google or Microsoft account, so they type nothing.",
         "They are marked present, with no roll call.",
         "The code changes every 30 seconds.",
-        "When you press End, you get the whole list: present, late and absent, ready to copy into e-Dnevnik.",
+        "When you press End, you get the list of the students who scanned the code, in alphabetical order, ready to copy into e-Dnevnik. Anyone not on it did not scan the code.",
       ],
     },
     {
@@ -867,7 +867,7 @@ export const attendanceEn: ArticleDict = {
       items: [
         {
           q: "What if a student has no phone?",
-          a: ["The teacher changes the attendance from their side. The questions are on the board, so the student can follow the lesson without a phone."],
+          a: ["They will not be on the list, so you enter their attendance in e-Dnevnik yourself. The questions are on the board, so the student can follow the lesson without a phone."],
         },
         {
           q: "Does it need the internet?",
