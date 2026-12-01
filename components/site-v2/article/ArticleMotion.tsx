@@ -11,7 +11,6 @@ export function ArticleMotion() {
       return;
     }
     const root = document.documentElement;
-    root.classList.add("rise-ready");
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -22,7 +21,11 @@ export function ArticleMotion() {
       },
       { rootMargin: "0px 0px -8% 0px" },
     );
-    els.forEach((el) => io.observe(el));
+    // What is on screen at hydration stays as first painted: hiding it to fade it back in would blink.
+    // All the reads come before the writes, so this costs one layout.
+    const below = [...els].map((el) => el.getBoundingClientRect().top >= innerHeight);
+    els.forEach((el, i) => (below[i] ? io.observe(el) : el.classList.add("is-in")));
+    root.classList.add("rise-ready");
     return () => {
       io.disconnect();
       root.classList.remove("rise-ready");
