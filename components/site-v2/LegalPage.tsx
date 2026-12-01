@@ -40,8 +40,8 @@ export function LegalPage({ t, doc, legal }: { t: SiteV2Dict; doc: TermsDict; le
     <>
       <Nav t={t.nav} ctaHref={`${home}#book`} home={home} switchHref={legal.paths[other]} />
 
-      <main id="main" tabIndex={-1} className="article terms">
-        <header className="wrap article__head" data-theme="paper">
+      <main id="main" tabIndex={-1} className="legal">
+        <header className="wrap legal__head" data-theme="paper">
           <nav aria-label={c.breadcrumbLabel} className="crumbs">
             <ol>
               <li>
@@ -51,51 +51,61 @@ export function LegalPage({ t, doc, legal }: { t: SiteV2Dict; doc: TermsDict; le
             </ol>
           </nav>
           <p className="kicker">{doc.kicker}</p>
-          <h1 className="display display--ink article__title">{doc.title}</h1>
-          <p className="lead article__lead">{doc.lead}</p>
-          <p className="note note--ink">
-            {doc.versionLabel} {legal.version}. {doc.updatedLabel}:{" "}
-            <time dateTime={legal.updated}>{dateFormat[t.lang].format(new Date(legal.updated))}</time>
+          <h1 className="display display--ink legal__title">{doc.title}</h1>
+          <p className="lead legal__lead">{doc.lead}</p>
+          <p className="legal__meta">
+            <span className="legal__chip">
+              {doc.versionLabel} {legal.version}
+            </span>
+            <span className="legal__chip">
+              {doc.updatedLabel}:{" "}
+              <time dateTime={legal.updated}>{dateFormat[t.lang].format(new Date(legal.updated))}</time>
+            </span>
           </p>
         </header>
 
-        <div className="wrap article__body">
-          <section className="article__section" aria-labelledby="summary-title">
+        <div className="wrap legal__body">
+          <section className="legal__summary" aria-labelledby="summary-title">
             <h2 id="summary-title">{doc.summaryTitle}</h2>
-            <ul className="article__list">
+            <ul className="legal__list">
               {doc.summary.map((line) => (
                 <li key={line}>{line}</li>
               ))}
             </ul>
           </section>
+          <aside className="legal__rail">
+            <details className="legal__toc">
+              <summary>{doc.contentsLabel}</summary>
+              <nav aria-label={doc.contentsLabel}>
+                <ol>
+                  {doc.sections.map((s) => (
+                    <li key={s.id}>
+                      <a href={`#${s.id}`}>{s.title}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </details>
+          </aside>
 
-          <nav className="article__section" aria-labelledby="contents-title">
-            <h2 id="contents-title">{doc.contentsLabel}</h2>
-            <ol className="terms__contents">
-              {doc.sections.map((s) => (
-                <li key={s.id}>
-                  <a href={`#${s.id}`}>{s.title}</a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-
-          {doc.sections.map((s) => (
-            <section key={s.id} id={s.id} className="article__section" aria-labelledby={`${s.id}-title`}>
-              <h2 id={`${s.id}-title`}>{s.title}</h2>
-              {s.blocks.map((b, i) =>
-                "p" in b ? (
-                  <p key={i}>{b.p}</p>
-                ) : (
-                  <ul key={i} className="article__list">
-                    {b.ul.map((li) => (
-                      <li key={li}>{li}</li>
-                    ))}
-                  </ul>
-                ),
-              )}
-            </section>
-          ))}
+          <div className="legal__clauses">
+            {doc.sections.map((s) => (
+              <section key={s.id} id={s.id} className="legal__clause" aria-labelledby={`${s.id}-title`}>
+                <h2 id={`${s.id}-title`}>{s.title}</h2>
+                {s.blocks.map((b, i) =>
+                  "p" in b ? (
+                    <p key={i}>{b.p}</p>
+                  ) : (
+                    <ul key={i} className="legal__list">
+                      {b.ul.map((li) => (
+                        <li key={li}>{li}</li>
+                      ))}
+                    </ul>
+                  ),
+                )}
+              </section>
+            ))}
+          </div>
         </div>
       </main>
 
