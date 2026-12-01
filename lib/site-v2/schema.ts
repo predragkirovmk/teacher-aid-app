@@ -105,7 +105,7 @@ export function pageSchema(input: PageSchemaInput) {
               "Прашања од лекцијата (PDF, Word или текст), со точни одговори и објаснувања",
               "Прашања во живо на телефоните на учениците",
               "Присуство со QR-код што се менува на секои 30 секунди",
-              "Список на присутни, задоцнети и отсутни за е-Дневник",
+              "Список на учениците на часот, со резултатите, за е-Дневник",
               "Анонимни прашања од учениците до наставникот",
               "Месечен извештај за директорот, без имиња на ученици",
             ]
@@ -113,7 +113,7 @@ export function pageSchema(input: PageSchemaInput) {
               "Questions from the lesson (PDF, Word or text), with right answers and explanations",
               "Live questions on students' phones",
               "Attendance by a QR code that changes every 30 seconds",
-              "A list of present, late and absent students for e-Dnevnik",
+              "A list of the students in class, with their scores, for e-Dnevnik",
               "Anonymous questions from students to the teacher",
               "A monthly report for the director, with no student names",
             ],

@@ -231,19 +231,19 @@ const faqMk: ArticleDict = {
           q: "Како работи присуството со QR-код?",
           a: [
             "На почетокот на часот таблата покажува QR-код. Ученикот го скенира со телефонот и е запишан како присутен, без прозивка. Кодот се менува на секои 30 секунди, па слика од него испратена дома не работи.",
-            "Кога наставникот ќе притисне Крај, го добива целиот список: присутни, задоцнети и отсутни.",
+            "Кога наставникот ќе притисне Крај, го добива списокот на учениците што го скенирале кодот, секој со својот резултат.",
           ],
         },
         {
           q: "Дали TeacherAid запишува во е-Дневник?",
           a: [
-            "Не. TeacherAid ви го дава списокот на присутни, задоцнети и отсутни, подготвен за препишување во е-Дневник. Вие одлучувате што ќе запишете.",
+            "Не. TeacherAid ви го дава списокот на учениците што биле на часот, подготвен за препишување во е-Дневник. Вие одлучувате што ќе запишете.",
           ],
         },
         {
           q: "Што ако ученик нема телефон?",
           a: [
-            "Прашањето е на таблата за целиот клас, па ученикот може да го следи и без телефон. Присуството наставникот може да го промени од својата страна.",
+            "Прашањето е на таблата за целиот клас, па ученикот може да го следи и без телефон. Тој нема да биде на списокот на крајот, па присуството му го запишувате сами во е-Дневник.",
           ],
         },
         {
@@ -390,19 +390,19 @@ const faqEn: ArticleDict = {
           q: "How does QR attendance work?",
           a: [
             "At the start of the lesson the board shows a QR code. The student scans it with their phone and is marked present, with no roll call. The code changes every 30 seconds, so a photo of it sent home does not work.",
-            "When the teacher presses End, they get the full list: present, late and absent.",
+            "When the teacher presses End, they get the list of the students who scanned the code, each with their score.",
           ],
         },
         {
           q: "Does TeacherAid write to e-Dnevnik?",
           a: [
-            "No. TeacherAid gives you the list of present, late and absent students, ready to copy into e-Dnevnik, the national class register. You decide what goes in.",
+            "No. TeacherAid gives you the list of the students who were in class, ready to copy into e-Dnevnik, the national class register. You decide what goes in.",
           ],
         },
         {
           q: "What if a student has no phone?",
           a: [
-            "The question is on the board for the whole class, so the student can follow it without a phone. The teacher can change the student's attendance from their side.",
+            "The question is on the board for the whole class, so the student can follow it without a phone. They will not be on the list at the end, so the teacher enters their attendance in e-Dnevnik.",
           ],
         },
         {
@@ -563,7 +563,7 @@ const alternativeMk: ArticleDict = {
       list: [
         "Прашањата ги прави од вашиот материјал, на македонски, а вие ги прегледувате пред да стигнат до учениците.",
         "Присуството е готово со едно скенирање, без прозивка.",
-        "На крајот на часот го имате списокот за е-Дневник и прашањата на кои класот најмногу грешеше.",
+        "На крајот на часот го имате списокот за е-Дневник, секој ученик со својот резултат.",
         "Директорот секој месец добива извештај, без да учи нова апликација.",
         "Податоците се на училиштето и се чуваат во Европската унија.",
       ],
@@ -668,7 +668,7 @@ const alternativeEn: ArticleDict = {
       list: [
         "It makes the questions from your own material, in Macedonian, and you check them before they reach your students.",
         "Attendance is one scan, with no roll call.",
-        "At the end of class you have the list for e-Dnevnik and the questions the class got wrong most.",
+        "At the end of class you have the list for e-Dnevnik, each student with their score.",
         "The director gets a report every month without learning a new app.",
         "The data belongs to the school and stays in the European Union.",
       ],

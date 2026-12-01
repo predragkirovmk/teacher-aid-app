@@ -39,7 +39,7 @@ export function GET() {
     "- For teachers and directors of secondary schools, and professors and deans at universities. Everything is in Macedonian.",
     "- The teacher adds a lesson (PDF, Word or a few sentences); TeacherAid prepares five to eight questions with right answers and explanations. Nothing reaches students until the teacher has checked it.",
     "- Students answer on their own phones in the browser, signed in with their school Google or Microsoft account. Attendance is one scan of a QR code that changes every 30 seconds.",
-    "- At the end of class the teacher gets the list of present, late and absent students, ready to copy into e-Dnevnik (the national class register). TeacherAid never writes to e-Dnevnik.",
+    "- At the end of class the teacher gets the list of the students who scanned the code, each with their score, ready to copy into e-Dnevnik (the national class register). TeacherAid never writes to e-Dnevnik.",
     "- Every month the director gets a PDF report with totals and no student names.",
     "- The data belongs to the school, is processed under North Macedonia's Law on Personal Data Protection, and stays in the EU. Student names are never sent to the AI.",
     "- The first schools start in the 2026/27 school year. The first lesson in a school is free. Contact: hello@teacheraid.education.",
