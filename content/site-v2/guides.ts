@@ -21,6 +21,14 @@ export const mentimeterMk: ArticleDict = {
   kicker: "Алтернатива на Mentimeter",
   title: "TeacherAid или Mentimeter?",
   lead: "Mentimeter ја оживува презентацијата: анкети, облаци од зборови, квиз. TeacherAid е направен за целиот час во македонско училиште. Еве ја разликата, искрено.",
+  answer:
+    "Изберете Mentimeter за анкети, облаци од зборови и прашања од публиката за време на презентација. Изберете TeacherAid за секојдневниот час: прашања од вашата лекција на македонски, присуство со QR-код и список за е-Дневник на крајот. Едното не го спречува другото.",
+  facts: [
+    { value: "50", label: "учесници месечно во бесплатниот план на Mentimeter" },
+    { value: "8,99 USD", label: "Mentimeter Basic за образование, по презентер месечно" },
+    { value: "10 + 5", label: "поени во TeacherAid: за точен одговор, плус до 5 за брзина" },
+    { value: "30 с", label: "колку често се менува QR-кодот на TeacherAid" },
+  ],
   sections: [
     {
       id: "nakratko",
@@ -116,6 +124,14 @@ export const mentimeterEn: ArticleDict = {
   kicker: "Mentimeter alternative",
   title: "TeacherAid or Mentimeter?",
   lead: "Mentimeter brings a presentation to life: polls, word clouds, a quiz. TeacherAid is built for the whole lesson in a Macedonian school. Here is the difference, honestly.",
+  answer:
+    "Choose Mentimeter for polls, word clouds and audience questions during a presentation. Choose TeacherAid for the everyday lesson: questions from your own lesson in Macedonian, QR attendance and a list for e-Dnevnik at the end. One does not stop the other.",
+  facts: [
+    { value: "50", label: "participants a month on Mentimeter's free plan" },
+    { value: "USD 8.99", label: "Mentimeter Basic for education, per presenter a month" },
+    { value: "10 + 5", label: "TeacherAid points: right answer, plus up to 5 for speed" },
+    { value: "30 s", label: "how often TeacherAid's QR code changes" },
+  ],
   sections: [
     {
       id: "in-short",
@@ -211,6 +227,14 @@ export const waygroundMk: ArticleDict = {
   kicker: "Алтернатива на Wayground (Quizizz)",
   title: "TeacherAid или Wayground?",
   lead: "Quizizz од јуни 2025 се вика Wayground. Тоа е голема библиотека квизови и лекции, во живо или за дома. TeacherAid е направен за часот во македонско училиште. Еве ја разликата, искрено.",
+  answer:
+    "Изберете Wayground, порано Quizizz, за домашна работа или готов квиз од библиотеката. Изберете TeacherAid за часот во училницата: прашања од вашата лекција на македонски, присуство со QR-код и список за е-Дневник на крајот. Можете да ги користите и двете.",
+  facts: [
+    { value: "јуни 2025", label: "кога Quizizz го смени името во Wayground" },
+    { value: "100", label: "ученици во бесплатниот план Basic на Wayground" },
+    { value: "30 с", label: "колку често се менува QR-кодот на TeacherAid" },
+    { value: "Бесплатен", label: "првиот час со TeacherAid во вашето училиште" },
+  ],
   sections: [
     {
       id: "nakratko",
@@ -310,6 +334,14 @@ export const waygroundEn: ArticleDict = {
   kicker: "Wayground (Quizizz) alternative",
   title: "TeacherAid or Wayground?",
   lead: "Since June 2025 Quizizz has been called Wayground. It is a large library of quizzes and lessons, live or for homework. TeacherAid is built for the lesson in a Macedonian school. Here is the difference, honestly.",
+  answer:
+    "Choose Wayground, formerly Quizizz, for homework or a ready-made quiz from its library. Choose TeacherAid for the lesson in the classroom: questions from your own lesson in Macedonian, QR attendance and a list for e-Dnevnik at the end. You can use both.",
+  facts: [
+    { value: "June 2025", label: "when Quizizz was renamed Wayground" },
+    { value: "100", label: "students on Wayground's free Basic plan" },
+    { value: "30 s", label: "how often TeacherAid's QR code changes" },
+    { value: "Free", label: "the first TeacherAid lesson at your school" },
+  ],
   sections: [
     {
       id: "in-short",
@@ -409,6 +441,14 @@ export const formsMk: ArticleDict = {
   kicker: "Google Forms или TeacherAid",
   title: "Google Forms или TeacherAid?",
   lead: "Многу наставници веќе прават тестови во Google Forms, и тоа е добар избор. Еве за што е подобар, а за што е направен TeacherAid.",
+  answer:
+    "Google Forms е бесплатен и добар за тест или домашна работа што секој ја решава сам. TeacherAid е за прашања во живо во час: прашањето е на таблата и на секој телефон, присуството е со QR-код, а списокот за е-Дневник е готов на крајот. Можете да ги користите заедно.",
+  facts: [
+    { value: "Бесплатно", label: "Google Forms, со Google сметка" },
+    { value: "6", label: "вида прашања во Google Forms со точен одговор" },
+    { value: "Во живо", label: "TeacherAid: прашањето е на таблата и на секој телефон" },
+    { value: "30 с", label: "колку често се менува QR-кодот на TeacherAid" },
+  ],
   sections: [
     {
       id: "nakratko",
@@ -504,6 +544,14 @@ export const formsEn: ArticleDict = {
   kicker: "Google Forms or TeacherAid",
   title: "Google Forms or TeacherAid?",
   lead: "Many teachers already make tests in Google Forms, and it is a good choice. Here is what it is better at, and what TeacherAid is built for.",
+  answer:
+    "Google Forms is free and good for a test or homework that each student does alone. TeacherAid is for live questions in class: the question is on the board and on every phone, attendance is a QR scan, and the list for e-Dnevnik is ready at the end. You can use them together.",
+  facts: [
+    { value: "Free", label: "Google Forms, with a Google account" },
+    { value: "6", label: "question types in Google Forms that can have an answer key" },
+    { value: "Live", label: "TeacherAid: the question is on the board and on every phone" },
+    { value: "30 s", label: "how often TeacherAid's QR code changes" },
+  ],
   sections: [
     {
       id: "in-short",
@@ -599,6 +647,14 @@ export const quizMk: ArticleDict = {
   kicker: "Водич за наставници",
   title: "Како да направите квиз од лекцијата.",
   lead: "Добар квиз не е тест на крајот на часот. Тоа е неколку прашања што ви кажуваат, додека уште има време, кој разбрал, а кој не.",
+  answer:
+    "Добар квиз има пет до осум прашања од денешната лекција, секое за една работа, со погрешни одговори што се вистински грешки на учениците. По секое прашање го откривате точниот одговор и кратко објаснувате зошто. TeacherAid прави таков квиз од вашата лекција, а вие го прегледувате пред да стигне до учениците.",
+  facts: [
+    { value: "5–8", label: "прашања од денешната лекција" },
+    { value: "3–4", label: "работи што учениците мора да ги знаат по часот" },
+    { value: "7", label: "чекори до добар квиз" },
+    { value: "6", label: "чекори со TeacherAid, од лекцијата до списокот" },
+  ],
   sections: [
     {
       id: "nakratko",
@@ -627,6 +683,7 @@ export const quizMk: ArticleDict = {
         "Тајмерот нека биде пократок за препознавање, подолг за пресметка.",
         "Во час: прашајте, почекајте сите да одговорат, па откријте го точниот одговор и разговарајте за најчестиот погрешен.",
       ],
+      ordered: true,
     },
     {
       id: "greshki",
@@ -656,6 +713,7 @@ export const quizMk: ArticleDict = {
         "Во час, со еден клик прашањето е на таблата и на секој телефон, а штом сите ќе одговорат или ќе истече времето, точниот одговор се појавува пред целиот клас.",
         "По часот го имате списокот на учениците, секој со својот резултат, а лекцијата останува во Библиотеката за следниот пат.",
       ],
+      ordered: true,
     },
   ],
   sources: [
@@ -682,6 +740,14 @@ export const quizEn: ArticleDict = {
   kicker: "A guide for teachers",
   title: "How to make a quiz from your lesson.",
   lead: "A good quiz is not a test at the end of class. It is a few questions that tell you, while there is still time, who understood and who did not.",
+  answer:
+    "A good quiz has five to eight questions from today's lesson, each checking one thing, with wrong answers that are the mistakes students really make. After each question you reveal the right answer and say briefly why. TeacherAid makes such a quiz from your lesson, and you check it before it reaches your students.",
+  facts: [
+    { value: "5–8", label: "questions from today's lesson" },
+    { value: "3–4", label: "things students must know after the lesson" },
+    { value: "7", label: "steps to a good quiz" },
+    { value: "6", label: "steps with TeacherAid, from the lesson to the list" },
+  ],
   sections: [
     {
       id: "in-short",
@@ -710,6 +776,7 @@ export const quizEn: ArticleDict = {
         "Keep the timer shorter for recognising, longer for calculating.",
         "In class: ask, wait for everyone to answer, then reveal the right answer and talk about the most common wrong one.",
       ],
+      ordered: true,
     },
     {
       id: "mistakes",
@@ -739,6 +806,7 @@ export const quizEn: ArticleDict = {
         "In class, one click puts the question on the board and on every phone, and once everyone has answered or the time is up, the right answer shows to the whole class.",
         "After class you have the list of students, each with their score, and the lesson stays in your Library for next time.",
       ],
+      ordered: true,
     },
   ],
   sources: [
@@ -765,6 +833,14 @@ export const attendanceMk: ArticleDict = {
   kicker: "Водич за наставници",
   title: "Присуство со QR-код.",
   lead: "Прозивката одзема минути од секој час. Со QR-код присуството е готово додека учениците седнуваат. Еве како работи и на што да внимавате.",
+  answer:
+    "Со QR-код присуството се запишува кога ученикот ќе го скенира кодот на таблата, без прозивка. Во TeacherAid кодот се менува на секои 30 секунди, па работи само во училницата. На крајот добивате список по азбучен ред, подготвен за препишување во е-Дневник.",
+  facts: [
+    { value: "30 с", label: "колку често се менува кодот" },
+    { value: "1", label: "скенирање, и ученикот е запишан без прозивка" },
+    { value: "По азбука", label: "списокот на крајот на часот" },
+    { value: "Не", label: "локацијата на ученикот никогаш не се чува" },
+  ],
   sections: [
     {
       id: "nakratko",
@@ -783,6 +859,7 @@ export const attendanceMk: ArticleDict = {
         "Кодот се менува на секои 30 секунди.",
         "Кога ќе притиснете Крај, го добивате списокот на учениците што го скенирале кодот, по азбучен ред, подготвен за препишување во е-Дневник. Кој не е на списокот, не го скенирал кодот.",
       ],
+      ordered: true,
     },
     {
       id: "zoshto-se-menuva",
@@ -835,6 +912,14 @@ export const attendanceEn: ArticleDict = {
   kicker: "A guide for teachers",
   title: "Attendance with a QR code.",
   lead: "Roll call takes minutes from every lesson. With a QR code, attendance is done while students sit down. Here is how it works and what to watch for.",
+  answer:
+    "With a QR code, attendance is taken when the student scans the code on the board, with no roll call. In TeacherAid the code changes every 30 seconds, so it only works in the classroom. At the end you get a list in alphabetical order, ready to copy into e-Dnevnik.",
+  facts: [
+    { value: "30 s", label: "how often the code changes" },
+    { value: "1", label: "scan, and the student is marked present with no roll call" },
+    { value: "A to Z", label: "the list at the end of class" },
+    { value: "No", label: "the student's location is never stored" },
+  ],
   sections: [
     {
       id: "in-short",
@@ -853,6 +938,7 @@ export const attendanceEn: ArticleDict = {
         "The code changes every 30 seconds.",
         "When you press End, you get the list of the students who scanned the code, in alphabetical order, ready to copy into e-Dnevnik. Anyone not on it did not scan the code.",
       ],
+      ordered: true,
     },
     {
       id: "why-it-changes",
