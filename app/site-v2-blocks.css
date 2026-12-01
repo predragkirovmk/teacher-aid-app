@@ -1,0 +1,465 @@
+/* A reading page's sections (components/site-v2/article/Blocks.tsx): paragraphs, lists, questions, the comparison table, files, sources.
+   Brief: docs/site-v2/EXTRA-PAGES.md. Same performance rules as app/site-v2.css: only transform and opacity move. */
+
+.article__section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+
+/* ---------- Section head ---------- */
+.ab-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.ab-index {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.5rem;
+  height: 1.75rem;
+  padding-inline: 0.5rem;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--deep);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.article__section h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* ---------- Paragraphs ---------- */
+.ab-p {
+  max-width: 65ch;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.article__section a {
+  color: var(--deep);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Lists ---------- */
+.ab-list,
+.ab-steps {
+  display: flex;
+  flex-direction: column;
+  max-width: 65ch;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.ab-list {
+  gap: 0.85rem;
+}
+
+.ab-list li {
+  position: relative;
+  padding-left: 1.6rem;
+  text-wrap: pretty;
+}
+
+.ab-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.78em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--deep);
+}
+
+/* Steps: a numbered circle per step, a thin line to the next one. */
+.ab-steps {
+  list-style: none;
+  counter-reset: step;
+}
+
+.ab-steps li {
+  position: relative;
+  counter-increment: step;
+  min-height: 2.5rem;
+  padding: 0.35rem 0 1.5rem 3.5rem;
+  text-wrap: pretty;
+}
+
+.ab-steps li:last-child {
+  padding-bottom: 0;
+}
+
+.ab-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--deep);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.ab-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(1.25rem - 0.5px);
+  top: 2.75rem;
+  bottom: 0.25rem;
+  width: 1px;
+  background: var(--line);
+}
+
+/* ---------- Questions ---------- */
+.ab-qa {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.ab-card h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 1.9vw, 1.3rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* ---------- Comparison scorecard ---------- */
+.ab-table {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ab-table__scroll {
+  overflow-x: auto;
+}
+
+.ab-table table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.ab-table caption {
+  text-align: left;
+  padding-bottom: 0.75rem;
+  font-family: var(--display);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ab-table th,
+.ab-table td {
+  padding: 1rem 1.1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.ab-table thead th,
+.ab-table thead td {
+  vertical-align: bottom;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+/* Fixed layout from the first row: the data columns share the width equally, so TeacherAid is never the narrow one. */
+@media (min-width: 768px) {
+  .ab-table table {
+    table-layout: fixed;
+  }
+
+  .ab-table thead td {
+    width: 22%;
+  }
+}
+
+.ab-table tbody th {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ab-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.ab-table .is-ta {
+  color: var(--ink);
+}
+
+.ab-table thead .is-ta {
+  background: var(--deep);
+  color: #fff;
+  border-radius: 16px 16px 0 0;
+  border-bottom-color: var(--deep);
+}
+
+.ab-table tbody .is-ta {
+  background: var(--tint);
+  border-bottom-color: oklch(100% 0 0 / 0.7);
+}
+
+.ab-table tbody tr:last-child .is-ta {
+  border-radius: 0 0 16px 16px;
+}
+
+.ab-cell {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.ab-cell > span {
+  min-width: 0;
+}
+
+.ab-ico {
+  flex: none;
+  margin-top: 0.15em;
+}
+
+.ab-ico--yes {
+  color: var(--deep);
+}
+
+.ab-ico--no {
+  color: var(--ink-2);
+}
+
+.ab-note {
+  max-width: 62ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* The TeacherAid column rises into place when the shell marks the wrapper is-in. */
+.ab-table td.is-ta {
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 600ms var(--ease-out);
+  transition-delay: calc(var(--r, 0) * 70ms);
+}
+
+.rise-ready .ab-table__scroll[data-rise]:not(.is-in) {
+  opacity: 1;
+  transform: none;
+}
+
+.rise-ready .ab-table__scroll[data-rise]:not(.is-in) td.is-ta {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@media (max-width: 767.98px) {
+  .ab-table table {
+    min-width: calc(8.5rem + 200px * 2);
+    width: max-content;
+  }
+
+  .ab-table th,
+  .ab-table td {
+    padding: 0.9rem 1rem;
+  }
+
+  /* A set width caps each column under max-content, so the text wraps instead of running on. */
+  .ab-table tbody td,
+  .ab-table thead th {
+    width: 200px;
+  }
+
+  .ab-table tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 8.5rem;
+    width: 8.5rem;
+    background: var(--paper);
+    box-shadow: 6px 0 8px -6px oklch(23% 0.035 220 / 0.22);
+  }
+
+  /* The caption stays put and wraps inside the phone while the table scrolls under it. */
+  .ab-table caption {
+    position: sticky;
+    left: 0;
+    /* Stays a caption: as a block it became a cell and widened the first column. */
+    max-width: calc(100vw - 2 * var(--gutter));
+  }
+
+  .ab-table thead td {
+    min-width: 8.5rem;
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--paper);
+  }
+
+  /* A static edge on the right says there is more to scroll to. */
+  .ab-table::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: calc(100% - 3rem);
+    width: 1px;
+    box-shadow: -8px 0 12px 2px oklch(23% 0.035 220 / 0.14);
+    pointer-events: none;
+  }
+}
+
+/* ---------- Files (press kit) ---------- */
+.ab-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ab-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  height: 100%;
+  padding: 1.1rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 220ms var(--ease-out);
+}
+
+.ab-links__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.ab-links strong {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+
+.ab-links__text > span {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.ab-links__ico {
+  flex: none;
+  color: var(--deep);
+}
+
+.ab-links a:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  .ab-links a:hover {
+    transform: translateY(-3px);
+  }
+
+  .ab-links a:hover:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ab-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Sources ---------- */
+.article__sources {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--paper-2);
+  border-radius: 20px;
+}
+
+.article__sources h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+}
+
+.article__sources ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.article__sources li::marker {
+  font-family: var(--display);
+  font-weight: 700;
+  color: var(--deep);
+}
+
+.article__sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  margin-block: -10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-table td.is-ta,
+  .ab-links a {
+    transition: none;
+  }
+}

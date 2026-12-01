@@ -20,7 +20,8 @@ function pageLinks(lang: Lang): string[] {
     `- [${home[lang].meta.title}](${url(homePaths[lang])}): ${home[lang].meta.description}`,
     ...pageOrder.map((key) => {
       const p = pages[key][lang];
-      return `- [${p.meta.title}](${url(pagePaths[key][lang])}): ${p.meta.description}`;
+      // The page's short answer when it has one: written to be quoted as it stands.
+      return `- [${p.meta.title}](${url(pagePaths[key][lang])}): ${p.answer ?? p.meta.description}`;
     }),
   ];
 }

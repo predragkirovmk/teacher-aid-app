@@ -4,6 +4,9 @@ import { pagePaths, type ArticleDict } from "@/content/site-v2/pages";
 import type { SiteV2Dict } from "@/content/site-v2/types";
 import { siteUrl } from "@/lib/site-v2/url";
 import "@/app/site-v2.css";
+import "@/app/site-v2-article.css";
+import "@/app/site-v2-blocks.css";
+import "@/app/site-v2-legal.css";
 
 // Geologica sets the display lines, Golos Text (the apps' font) everything else. Both are
 // variable, so one file per subset covers every weight.

@@ -53,18 +53,18 @@ export const homePaths: Record<Lang, string> = { mk: "/", en: "/en" };
 /** When each page's content last changed. Change it only when the words change. */
 export const pageUpdated: Record<PageKey | "home", string> = {
   home: "2026-10-31",
-  faq: "2026-10-31",
-  alternative: "2026-10-31",
-  about: "2026-10-31",
-  tools: "2026-11-25",
-  ai: "2026-11-25",
-  press: "2026-11-25",
-  mentimeter: "2026-11-25",
-  wayground: "2026-11-25",
-  forms: "2026-11-25",
-  quiz: "2026-11-25",
-  attendance: "2026-11-25",
-  video: "2026-11-27",
+  faq: "2026-12-01",
+  alternative: "2026-12-01",
+  about: "2026-12-01",
+  tools: "2026-12-01",
+  ai: "2026-12-01",
+  press: "2026-12-01",
+  mentimeter: "2026-12-01",
+  wayground: "2026-12-01",
+  forms: "2026-12-01",
+  quiz: "2026-12-01",
+  attendance: "2026-12-01",
+  video: "2026-12-01",
 };
 
 export type QA = { q: string; a: string[] };
@@ -74,6 +74,8 @@ export type Section = {
   title: string;
   paras?: string[];
   list?: string[];
+  /** The list is a sequence of steps done in order: rendered as a numbered <ol>. */
+  ordered?: true;
   /** Questions under the section heading, each an h3 with its answer. */
   items?: QA[];
   table?: { caption: string; cols: string[]; rows: { label: string; cells: string[] }[]; note: string };
@@ -94,6 +96,10 @@ export type ArticleDict = {
   sources?: { label: string; href: string }[];
   /** The guide film under the page's head (components/GuideVideo.tsx), with its VideoObject. */
   video?: true;
+  /** The short answer under the head: two or three sentences that stand alone, so an answer engine can quote them. Only facts the page already states. */
+  answer?: string;
+  /** Three or four key facts beside the answer: a short figure or word, and one line saying what it means. */
+  facts?: { value: string; label: string }[];
 };
 
 export type ChromeDict = {
@@ -114,6 +120,8 @@ export type ChromeDict = {
   readMore: { kicker: string; title: string };
   /** The guide film: the home hero's button, the pop-up and the video page. The film is in Macedonian. */
   video: { cta: string; title: string; description: string; chapters: string; close: string };
+  /** The reading pages' own words: the contents rail, the short answer's label and the related pages at the end. */
+  article: { contents: string; answer: string; facts: string; readNext: string };
 };
 
 export const chrome: Record<Lang, ChromeDict> = {
@@ -144,6 +152,7 @@ export const chrome: Record<Lang, ChromeDict> = {
       chapters: "Делови од видеото",
       close: "Затвори го видеото",
     },
+    article: { contents: "Содржина", answer: "Краток одговор", facts: "Клучни факти", readNext: "Прочитајте следно" },
   },
   en: {
     homeName: "Home",
@@ -172,6 +181,7 @@ export const chrome: Record<Lang, ChromeDict> = {
       chapters: "Parts of the video",
       close: "Close the video",
     },
+    article: { contents: "Contents", answer: "Short answer", facts: "Key facts", readNext: "Read next" },
   },
 };
 
@@ -187,6 +197,14 @@ const faqMk: ArticleDict = {
   kicker: "Прашања и одговори",
   title: "Што прашуваат училиштата.",
   lead: "Одговорите на прашањата што ни ги поставуваат наставниците и директорите, секој во неколку реченици.",
+  answer:
+    "TeacherAid е апликација за часот за средни училишта и факултети во Македонија. Учениците одговараат на прашања од лекцијата на своите телефони, без да симнуваат апликација, а присуството се запишува со QR-код. Првиот час во вашето училиште е бесплатен.",
+  facts: [
+    { value: "5–8", label: "прашања од една лекција" },
+    { value: "30 с", label: "колку често се менува QR-кодот" },
+    { value: "ЕУ", label: "каде се чуваат податоците" },
+    { value: "Бесплатен", label: "првиот час во вашето училиште" },
+  ],
   sections: [
     {
       id: "za-teacheraid",
@@ -346,6 +364,14 @@ const faqEn: ArticleDict = {
   kicker: "Questions and answers",
   title: "What schools ask us.",
   lead: "Answers to the questions teachers and directors ask us, each in a few sentences.",
+  answer:
+    "TeacherAid is a classroom app for secondary schools and universities in North Macedonia. Students answer questions from the lesson on their phones, with no app to download, and attendance is taken with a QR code. The first lesson at your school is free.",
+  facts: [
+    { value: "5–8", label: "questions from one lesson" },
+    { value: "30 s", label: "how often the QR code changes" },
+    { value: "EU", label: "where the data is stored" },
+    { value: "Free", label: "the first lesson at your school" },
+  ],
   sections: [
     {
       id: "about-teacheraid",
@@ -501,6 +527,14 @@ const alternativeMk: ArticleDict = {
   kicker: "Алтернатива на Kahoot",
   title: "TeacherAid или Kahoot?",
   lead: "Kahoot е квиз-игра, одлична за десет минути повторување. TeacherAid е направен за целиот час во македонско училиште. Еве ја разликата, искрено.",
+  answer:
+    "Изберете Kahoot за кратка квиз-игра за повторување. Изберете TeacherAid кога ви треба една алатка за целиот час: прашања од вашата лекција на македонски, присуство со QR-код, список за е-Дневник и месечен извештај за директорот. Можете да ги користите и двете.",
+  facts: [
+    { value: "од 3 USD", label: "Kahoot Bronze, по наставник месечно, годишна наплата" },
+    { value: "30 с", label: "колку често се менува QR-кодот на TeacherAid" },
+    { value: "PDF", label: "месечен извештај за директорот, без имиња на ученици" },
+    { value: "Бесплатен", label: "првиот час со TeacherAid во вашето училиште" },
+  ],
   sections: [
     {
       id: "kratko",
@@ -606,6 +640,14 @@ const alternativeEn: ArticleDict = {
   kicker: "Kahoot alternative",
   title: "TeacherAid or Kahoot?",
   lead: "Kahoot is a quiz game, great for ten minutes of review. TeacherAid is built for the whole lesson in a Macedonian school. Here is the difference, honestly.",
+  answer:
+    "Choose Kahoot for a short quiz game to review a topic. Choose TeacherAid when you want one tool for the whole lesson: questions from your own lesson in Macedonian, QR attendance, a list for e-Dnevnik and a monthly report for the director. You can use both.",
+  facts: [
+    { value: "from USD 3", label: "Kahoot Bronze, per teacher a month, billed yearly" },
+    { value: "30 s", label: "how often TeacherAid's QR code changes" },
+    { value: "PDF", label: "monthly report for the director, no student names" },
+    { value: "Free", label: "the first TeacherAid lesson at your school" },
+  ],
   sections: [
     {
       id: "short",
@@ -711,6 +753,14 @@ const aboutMk: ArticleDict = {
   kicker: "За нас",
   title: "Секој час да почнува со прашање.",
   lead: "TeacherAid е мал тим од Битола. Правиме апликација за часот за средните училишта и факултетите во Македонија.",
+  answer:
+    "TeacherAid е апликација за часот од Битола. Почнавме на Startup Weekend Bitola во септември 2026, со идеја телефонот да стане дел од лекцијата. Од лекцијата на наставникот правиме прашања на македонски, а присуството се запишува со едно скенирање на QR-код. Првите училишта почнуваат во 2026/27.",
+  facts: [
+    { value: "Битола", label: "каде сме, во Македонија" },
+    { value: "11–13 септ.", label: "Startup Weekend Bitola, 2026" },
+    { value: "2026/27", label: "учебната година на првите училишта" },
+    { value: "Бесплатен", label: "првиот час во секое училиште" },
+  ],
   sections: [
     {
       id: "pochetok",
@@ -777,6 +827,14 @@ const aboutEn: ArticleDict = {
   kicker: "About us",
   title: "Every class starts with a question.",
   lead: "TeacherAid is a small team from Bitola. We make a classroom app for secondary schools and universities in North Macedonia.",
+  answer:
+    "TeacherAid is a classroom app from Bitola. We started at Startup Weekend Bitola in September 2026, with the idea that the phone should be part of the lesson. We make questions in Macedonian from the teacher's lesson, and attendance is one scan of a QR code. The first schools start in 2026/27.",
+  facts: [
+    { value: "Bitola", label: "where we are, in North Macedonia" },
+    { value: "11–13 Sept", label: "Startup Weekend Bitola, 2026" },
+    { value: "2026/27", label: "the school year of the first schools" },
+    { value: "Free", label: "the first lesson in every school" },
+  ],
   sections: [
     {
       id: "start",
@@ -846,6 +904,14 @@ const toolsMk: ArticleDict = {
   kicker: "Водич за наставници",
   title: "Дигитални алатки во наставата.",
   lead: "Наставникот во Македонија денес има повеќе алатки отколку време да ги пробува. Еве ги подредени по тоа што прават и што бараат од вас и од учениците.",
+  answer:
+    "Дигиталните алатки на наставникот во Македонија решаваат по еден дел од работата. е-Дневник ја води службената евиденција, EDUINO нуди материјали, Google и Microsoft Forms се за тестови, Kahoot и Mentimeter го оживуваат часот, а TeacherAid го води целиот час.",
+  facts: [
+    { value: "5", label: "прашања за да изберете алатка" },
+    { value: "од 3 USD", label: "Kahoot за наставник, месечно, годишна наплата" },
+    { value: "март 2020", label: "кога UNICEF ја отвори е-училницата на EDUINO" },
+    { value: "е-Дневник", label: "националниот електронски дневник, службена евиденција" },
+  ],
   sections: [
     {
       id: "nakratko",
@@ -947,6 +1013,14 @@ const toolsEn: ArticleDict = {
   kicker: "A guide for teachers",
   title: "Digital tools for teaching.",
   lead: "A teacher in North Macedonia has more tools today than time to try them. Here they are, sorted by what they do and what they ask of you and your students.",
+  answer:
+    "A teacher's digital tools in North Macedonia each solve one part of the job. e-Dnevnik keeps the official record, EDUINO offers materials, Google and Microsoft Forms are for tests, Kahoot and Mentimeter bring the lesson to life, and TeacherAid runs the whole lesson.",
+  facts: [
+    { value: "5", label: "questions for choosing a tool" },
+    { value: "from USD 3", label: "Kahoot per teacher a month, billed yearly" },
+    { value: "March 2020", label: "when UNICEF opened EDUINO's e-classroom" },
+    { value: "e-Dnevnik", label: "the national class register, the official record" },
+  ],
   sections: [
     {
       id: "in-short",
@@ -1048,6 +1122,14 @@ const aiMk: ArticleDict = {
   kicker: "Водич за наставници",
   title: "Вештачката интелигенција во часот.",
   lead: "Вештачката интелигенција може да ви заштеди време за подготовка. Не може да го замени наставникот, и не смее да ги добие податоците на учениците. Еве каде е границата.",
+  answer:
+    "Вештачката интелигенција е добра во предлагање прашања, објаснувања и верзии на задача, но не знае кога греши и не ги познава вашите ученици. Затоа наставникот одлучува. TeacherAid прави прашања само од материјалот што го додавате и никогаш не ги испраќа имињата на учениците.",
+  facts: [
+    { value: "0", label: "имиња на ученици испратени до вештачката интелигенција" },
+    { value: "ЕУ", label: "податоците, резервните копии и записите остануваат таму" },
+    { value: "Вие", label: "ништо не стигнува до учениците додека не го прегледате" },
+    { value: "4", label: "работи што вештачката интелигенција може за наставникот" },
+  ],
   sections: [
     {
       id: "nakratko",
@@ -1126,6 +1208,14 @@ const aiEn: ArticleDict = {
   kicker: "A guide for teachers",
   title: "AI in the lesson.",
   lead: "AI can save you preparation time. It cannot replace the teacher, and it must not get students' data. Here is where the line is.",
+  answer:
+    "AI is good at suggesting questions, explanations and versions of a task, but it does not know when it is wrong and does not know your students. So the teacher decides. TeacherAid makes questions only from the material you add and never sends students' names to the AI.",
+  facts: [
+    { value: "0", label: "student names sent to the AI" },
+    { value: "EU", label: "data, backups and logs stay there" },
+    { value: "You", label: "nothing reaches students until you have checked it" },
+    { value: "4", label: "things AI can do for a teacher" },
+  ],
   sections: [
     {
       id: "in-short",
@@ -1209,6 +1299,14 @@ const pressMk: ArticleDict = {
   kicker: "За медиуми, училишта и организатори",
   title: "Пишувате за TeacherAid?",
   lead: "Тука е сè што ви треба: опис во една реченица и во еден пасус, фактите, логоата и сликите од апликацијата. Слободно користете ги.",
+  answer:
+    "TeacherAid е апликација за часот од Битола, за средни училишта и факултети во Македонија. Наставникот ја додава лекцијата, TeacherAid подготвува прашања на македонски, а присуството се запишува со скенирање на QR-код. Логоата и сликите од апликацијата се слободни за објавување во текст за TeacherAid.",
+  facts: [
+    { value: "22", label: "датотеки во ZIP-от со логоа" },
+    { value: "SVG, PNG", label: "формати на логоата, во боја, црно и бело" },
+    { value: "Битола", label: "седиште, Македонија" },
+    { value: "2026/27", label: "учебната година на првите училишта" },
+  ],
   sections: [
     {
       id: "edna-recenica",
@@ -1277,6 +1375,14 @@ const pressEn: ArticleDict = {
   kicker: "For media, schools and organisers",
   title: "Writing about TeacherAid?",
   lead: "Here is everything you need: a description in one sentence and in one paragraph, the facts, the logos and screenshots of the app. Feel free to use them.",
+  answer:
+    "TeacherAid is a classroom app from Bitola, for secondary schools and universities in North Macedonia. The teacher adds the lesson, TeacherAid prepares questions in Macedonian, and attendance is taken by scanning a QR code. The logos and app screenshots are free to publish in a piece about TeacherAid.",
+  facts: [
+    { value: "22", label: "files in the logo ZIP" },
+    { value: "SVG, PNG", label: "logo formats, in colour, black and white" },
+    { value: "Bitola", label: "based in North Macedonia" },
+    { value: "2026/27", label: "the school year of the first schools" },
+  ],
   sections: [
     {
       id: "one-sentence",
@@ -1345,6 +1451,14 @@ const videoMk: ArticleDict = {
   kicker: "Видео-водич · 3 минути",
   title: "Еден час, од почеток до крај.",
   lead: "Рики, бувот на TeacherAid, Ве води низ апликацијата за наставници. Паузирајте кога сакате и следете во апликацијата.",
+  answer:
+    "Видео-водичот на TeacherAid е видео од три минути за апликацијата за наставници. Покажува еден час од почеток до крај: подготовка на лекцијата, прегледување на прашањата, приклучување на учениците со QR-код, тек на часот и резултати. Потоа часот останува во Библиотека.",
+  facts: [
+    { value: "3 мин", label: "траење на видеото" },
+    { value: "5", label: "дела: од подготовка до Библиотека" },
+    { value: "QR", label: "учениците се приклучуваат со скенирање на QR-код" },
+    { value: "Рики", label: "бувот на TeacherAid што Ве води низ апликацијата" },
+  ],
   video: true,
   sections: [
     {
@@ -1357,6 +1471,7 @@ const videoMk: ArticleDict = {
         "Како тече часот: секое прашање го испраќате Вие, кога сакате.",
         "Што добивате на крајот и каде е часот после тоа, во Библиотека.",
       ],
+      ordered: true,
     },
     {
       id: "probajte",
@@ -1379,6 +1494,14 @@ const videoEn: ArticleDict = {
   kicker: "Video guide · 3 minutes · in Macedonian",
   title: "One lesson, start to finish.",
   lead: "Riki, TeacherAid's owl, walks you through the teacher app. The video is in Macedonian, with Macedonian captions. Pause it whenever you like and follow along in the app.",
+  answer:
+    "The TeacherAid video guide is a three-minute video about the teacher app. It shows one lesson from start to finish: preparing the lesson, reviewing the questions, students joining by QR code, how the lesson runs and the results. The lesson then stays in the Library. The video is in Macedonian.",
+  facts: [
+    { value: "3 min", label: "length of the video" },
+    { value: "5", label: "parts: from preparing to the Library" },
+    { value: "QR", label: "students join by scanning a QR code" },
+    { value: "Riki", label: "TeacherAid's owl, who walks you through the app" },
+  ],
   video: true,
   sections: [
     {
@@ -1391,6 +1514,7 @@ const videoEn: ArticleDict = {
         "How the lesson runs: you send each question when you decide.",
         "What you get at the end, and where the lesson is afterwards, in the Library.",
       ],
+      ordered: true,
     },
     {
       id: "try-it",
