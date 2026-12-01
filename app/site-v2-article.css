@@ -1,0 +1,532 @@
+/* Reading pages (components/site-v2/ArticlePage.tsx, components/site-v2/article/): the head, the short answer, the contents rail, the body column, read next.
+   Brief: docs/site-v2/EXTRA-PAGES.md. Same performance rules as app/site-v2.css: only transform and opacity move. */
+
+/* ---------- Motion: rise on entry, reading progress ---------- */
+
+.rise-ready [data-rise]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+[data-rise] {
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 600ms var(--ease-out);
+}
+
+/* Scroll-driven where supported, absent elsewhere and under reduced motion. */
+.progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .progress {
+      display: block;
+      position: fixed;
+      inset: var(--nav-h) 0 auto;
+      z-index: 51;
+      height: 2px;
+      background: var(--deep);
+      transform-origin: left;
+      transform: scaleX(0);
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.ahero {
+  position: relative;
+  overflow: clip;
+  padding-top: calc(var(--nav-h) + clamp(1.5rem, 5vh, 4rem));
+  padding-bottom: clamp(3rem, 8vh, 5.5rem);
+}
+
+.ahero[data-sky] {
+  background: linear-gradient(var(--ground-top), var(--ground));
+}
+
+.ahero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vh, 3.5rem);
+  align-items: center;
+}
+
+.ahero__text {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.2vh, 1.5rem);
+  align-items: flex-start;
+}
+
+.ahero__title {
+  max-width: 14em;
+  font-size: clamp(2.35rem, 5.2vw, 4.75rem);
+}
+
+.ahero__lead {
+  max-width: 40ch;
+  color: var(--ink-2);
+}
+
+.ahero__media {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  justify-self: center;
+}
+
+.ahero__laptop {
+  width: 100%;
+}
+
+/* The phone overlaps the laptop's lower left, as on the home page. */
+.ahero__phone {
+  position: absolute;
+  left: 0;
+  bottom: -6%;
+  width: 24%;
+  max-width: 150px;
+}
+
+.ahero__media:has(.ahero__phone) {
+  margin-bottom: 6%;
+}
+
+@media (min-width: 1024px) {
+  .ahero__grid:has(.ahero__media) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(12px, 1.6vw, 24px);
+  }
+
+  .ahero__grid:has(.ahero__media) .ahero__text {
+    grid-column: 1 / 8;
+  }
+
+  /* The media bleeds past the right gutter. */
+  .ahero__media {
+    grid-column: 8 / -1;
+    margin-right: calc(var(--gutter) * -1);
+    max-width: none;
+    justify-self: stretch;
+  }
+
+  .ahero__phone {
+    left: -2%;
+    max-width: 190px;
+  }
+}
+
+.ahero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 0.5rem;
+}
+
+.ahero__chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    transform 160ms var(--ease-press),
+    border-color 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ahero__chips a:hover {
+    transform: translateY(-2px);
+    border-color: var(--deep);
+  }
+}
+
+.ahero__chips a:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Short answer ---------- */
+
+.answercard-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-1 * clamp(2rem, 4.5vw, 3.5rem));
+}
+
+.answercard {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--panel);
+  box-shadow: 0 24px 48px -28px oklch(23% 0.05 250 / 0.28);
+}
+
+.answercard__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.answercard__label {
+  font-weight: 600;
+}
+
+.answercard__answer {
+  font-size: clamp(1.2rem, 1.9vw, 1.45rem);
+  line-height: 1.45;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.answercard__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.answercard__facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--paper-2);
+}
+
+.answercard__facts b {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--deep);
+}
+
+.answercard__facts span {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* Two tiles a row on phones too; the value shrinks so the longest one-word value ("Бесплатно") fits a half-width tile. */
+@media (max-width: 479px) {
+  .answercard__facts {
+    gap: 8px;
+  }
+
+  .answercard__facts li {
+    padding: 14px;
+  }
+
+  .answercard__facts b {
+    font-size: 1.3rem;
+  }
+
+  .answercard__facts span {
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .answercard:has(.answercard__facts) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+/* ---------- Video page ---------- */
+
+.article__video {
+  max-width: calc(64rem + 2 * var(--gutter));
+  padding-top: clamp(2rem, 6vh, 4rem);
+}
+
+/* ---------- Body: contents rail + column ---------- */
+
+.abody {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem);
+  justify-content: center;
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+  padding-block: clamp(2.5rem, 7vh, 4.5rem) clamp(4rem, 10vh, 7rem);
+}
+
+.abody__col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 8vh, 5rem);
+}
+
+.abody__col > *,
+.abody__col h2 {
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+
+@media (min-width: 1100px) {
+  .abody {
+    grid-template-columns: minmax(220px, 260px) minmax(0, 46rem);
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+}
+
+/* ---------- Contents ---------- */
+
+.toc {
+  position: relative;
+}
+
+.toc__label {
+  display: none;
+}
+
+.toc summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid var(--ink-2);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 200ms var(--ease-out);
+}
+
+.toc[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.toc nav {
+  position: relative;
+  margin-top: 8px;
+}
+
+.toc ol {
+  display: flex;
+  flex-direction: column;
+}
+
+.toc a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.75em;
+  min-height: 44px;
+  padding: 10px 6px 10px 16px;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 200ms var(--ease-out);
+}
+
+/* A sources link has no number: its text takes both columns. */
+.toc a > :first-child:not(.toc__n) {
+  grid-column: 1 / -1;
+}
+
+.toc__n {
+  font-family: var(--display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--deep);
+}
+
+.toc a[aria-current="location"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.toc__mark {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .toc {
+    position: sticky;
+    top: calc(var(--nav-h) + 32px);
+  }
+
+  .toc summary {
+    display: none;
+  }
+
+  .toc__label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  @supports selector(::details-content) {
+    .toc::details-content {
+      content-visibility: visible;
+    }
+  }
+
+  .toc nav {
+    margin-top: 0;
+    box-shadow: inset 2px 0 0 var(--line);
+  }
+
+  .toc__mark {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 0;
+    background: var(--deep);
+    opacity: 0;
+    transition:
+      transform 360ms var(--ease-out),
+      opacity 200ms var(--ease-out);
+  }
+
+  .toc__mark[data-on] {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toc a:hover {
+    color: var(--ink);
+  }
+}
+
+/* ---------- Read next ---------- */
+
+.readnext {
+  padding-block: clamp(3.5rem, 9vh, 6rem);
+  background: var(--paper-2);
+}
+
+.readnext__title {
+  margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+.readnext__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .readnext__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.readnext__list li {
+  display: flex;
+}
+
+.readnext__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 24px 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 200ms var(--ease-out);
+}
+
+.readnext__name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.readnext__lead {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.readnext__arrow {
+  margin-top: auto;
+  padding-top: 8px;
+  box-sizing: content-box;
+  color: var(--deep);
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .readnext__card:hover {
+    transform: translateY(-4px);
+  }
+
+  .readnext__card:hover .readnext__arrow {
+    transform: translateX(4px);
+  }
+}
+
+.readnext__card:active {
+  transform: scale(0.98);
+}
+
+/* Print never waits for a reveal: blocks the reader had not scrolled to would print blank. */
+@media print {
+  .rise-ready [data-rise],
+  .rise-ready [data-rise] * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .progress,
+  .toc {
+    display: none;
+  }
+}

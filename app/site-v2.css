@@ -331,13 +331,6 @@ body.v2 {
   cursor: pointer;
 }
 
-/* The video page: the film between the head and the text, wider than the text and lined up with it. */
-.article__video {
-  max-width: calc(64rem + 2 * var(--gutter));
-  margin-inline: 0;
-  padding-top: clamp(2rem, 6vh, 4rem);
-}
-
 /* Apple's chevron link: the secondary action, never a box. */
 .chev {
   display: inline-flex;
@@ -2290,27 +2283,7 @@ html:not(.motion) .answer__phone [data-ans-shot]:not([data-ans-shot="2"]) {
   color: var(--ink-2);
 }
 
-/* ---------- Reading pages (FAQ, comparison, about) ----------
-   The home page's type and colours around plain text: one column at a readable measure, question
-   headings, no motion. */
-
-.article__head {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1rem, 2.4vh, 1.5rem);
-  padding-top: calc(var(--nav-h) + clamp(2.5rem, 8vh, 6rem));
-  padding-bottom: clamp(2.5rem, 7vh, 5rem);
-  border-bottom: 1px solid var(--line);
-}
-
-.article__title {
-  max-width: 14em;
-}
-
-.article__lead {
-  max-width: 44ch;
-  color: var(--ink-2);
-}
+/* ---------- Breadcrumbs, shared by the reading and legal pages ---------- */
 
 .crumbs ol {
   display: flex;
@@ -2334,160 +2307,6 @@ html:not(.motion) .answer__phone [data-ans-shot]:not([data-ans-shot="2"]) {
   text-underline-offset: 0.2em;
 }
 
-.article__body {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(3rem, 8vh, 5rem);
-  padding-block: clamp(3rem, 8vh, 5.5rem) clamp(4rem, 12vh, 8rem);
-  max-width: calc(46rem + 2 * var(--gutter));
-  margin-inline: 0;
-}
-
-.article__section {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  scroll-margin-top: calc(var(--nav-h) + 16px);
-}
-
-.article__section h2 {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(1.9rem, 3.6vw, 3rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-.article__section p,
-.article__list li {
-  max-width: 62ch;
-  text-wrap: pretty;
-}
-
-.article__section a {
-  color: var(--deep);
-  text-underline-offset: 0.2em;
-}
-
-.article__list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.article__list li {
-  position: relative;
-  padding-left: 1.5em;
-}
-
-.article__list li::before {
-  content: "";
-  position: absolute;
-  left: 0.15em;
-  top: 0.68em;
-  width: 0.5em;
-  height: 0.5em;
-  border-radius: 50%;
-  background: var(--yellow-deep);
-}
-
-.qa {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-}
-
-.qa h3 {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-
-.article__table {
-  overflow-x: auto;
-  margin-inline: calc(-1 * var(--gutter));
-  padding-inline: var(--gutter);
-}
-
-.article__table table {
-  width: 100%;
-  min-width: 40rem;
-  border-collapse: collapse;
-  font-size: 1rem;
-  line-height: 1.45;
-}
-
-.article__table caption {
-  text-align: left;
-  font-weight: 600;
-  color: var(--ink-2);
-  padding-bottom: 0.75rem;
-}
-
-.article__table th,
-.article__table td {
-  padding: 0.85rem 0.75rem;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--line);
-}
-
-.article__table thead th {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 1.05rem;
-}
-
-.article__table thead th:first-of-type,
-.article__table tbody td:first-of-type {
-  background: var(--paper-2);
-}
-
-.article__table tbody th {
-  font-weight: 600;
-  color: var(--ink-2);
-  width: 22%;
-}
-
-.article__table .note {
-  padding-top: 0.75rem;
-}
-
-.article__sources ol {
-  list-style: decimal;
-  padding-left: 1.25em;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  font-size: 1rem;
-}
-
-/* The terms of service: 24 numbered clauses read in order, so the sections sit closer and their
-   headings are a step smaller than a reading page's, and the contents list links to each one. */
-.terms .article__body {
-  gap: clamp(2rem, 5vh, 3rem);
-}
-
-.terms .article__section h2 {
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-}
-
-.terms__contents {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.terms__contents a {
-  display: inline-block;
-  padding-block: 0.25rem;
-}
 
 /* ---------- The home page's list of reading pages ---------- */
 
@@ -2565,33 +2384,4 @@ html:not(.motion) .answer__phone [data-ans-shot]:not([data-ans-shot="2"]) {
     grid-column: 2;
     grid-row: 1;
   }
-}
-
-/* Files and pages to open or download on a reading page (the press page's logos and images). */
-.article__links {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--line);
-}
-
-.article__links li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 16px;
-  padding-block: 0.9rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.article__links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-block: -10px;
-  font-weight: 600;
-}
-
-.article__links span {
-  color: var(--ink-2);
-  font-size: 1rem;
 }
