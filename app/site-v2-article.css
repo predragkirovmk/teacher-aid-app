@@ -198,19 +198,19 @@
   text-wrap: pretty;
 }
 
+/* A spec sheet, not boxes in a box: each fact sits on a hairline. */
 .answercard__facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  column-gap: clamp(16px, 2.2vw, 32px);
 }
 
 .answercard__facts li {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 16px 18px;
-  border-radius: 18px;
-  background: var(--paper-2);
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--line);
 }
 
 .answercard__facts b {
@@ -223,27 +223,19 @@
 }
 
 .answercard__facts span {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.4;
   color: var(--ink-2);
 }
 
-/* Two tiles a row on phones too; the value shrinks so the longest one-word value ("Бесплатно") fits a half-width tile. */
+/* Two facts a row on phones too; the value shrinks so the longest one-word value ("Бесплатно") fits half the card. */
 @media (max-width: 479px) {
-  .answercard__facts {
-    gap: 8px;
-  }
-
   .answercard__facts li {
-    padding: 14px;
+    padding: 12px 0 16px;
   }
 
   .answercard__facts b {
     font-size: 1.3rem;
-  }
-
-  .answercard__facts span {
-    font-size: 0.875rem;
   }
 }
 
@@ -349,7 +341,7 @@
   column-gap: 0.75em;
   min-height: 44px;
   padding: 10px 6px 10px 16px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.35;
   color: var(--ink-2);
   text-decoration: none;
@@ -449,78 +441,110 @@
   font-size: clamp(2rem, 4vw, 3.25rem);
 }
 
+/* An index set in display type, one hairline row per page: the type does the work, not three equal cards. */
 .readnext__list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-}
-
-@media (min-width: 900px) {
-  .readnext__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-  }
-}
-
-.readnext__list li {
-  display: flex;
+  border-bottom: 1px solid var(--line);
 }
 
 .readnext__card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1.25rem;
+  row-gap: 0.5rem;
   min-height: 44px;
-  padding: 24px 24px 20px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--panel);
+  padding-block: clamp(1.25rem, 3.5vh, 2.25rem);
+  border-top: 1px solid var(--line);
   color: var(--ink);
   text-decoration: none;
-  transition: transform 200ms var(--ease-out);
+}
+
+.readnext__card > :not(.readnext__arrow) {
+  grid-column: 1;
 }
 
 .readnext__name {
   font-family: var(--display);
-  font-weight: 700;
-  font-size: 1.4rem;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   text-wrap: balance;
+  transition: color 200ms var(--ease-out);
 }
 
 .readnext__lead {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   overflow: hidden;
+  max-width: 52ch;
   font-size: 1rem;
   line-height: 1.5;
   color: var(--ink-2);
 }
 
 .readnext__arrow {
-  margin-top: auto;
-  padding-top: 8px;
-  box-sizing: content-box;
+  grid-column: 2;
+  grid-row: 1 / span 3;
   color: var(--deep);
   transition: transform 200ms var(--ease-out);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .readnext__card:hover {
-    transform: translateY(-4px);
+/* Name on the left, its lead beside it, the arrow at the edge. */
+@media (min-width: 900px) {
+  .readnext__card {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto;
+    column-gap: clamp(2rem, 4vw, 4rem);
   }
 
-  .readnext__card:hover .readnext__arrow {
-    transform: translateX(4px);
+  .readnext__card .kicker {
+    grid-row: 1;
+  }
+
+  .readnext__name {
+    grid-row: 2;
+  }
+
+  .readnext__card .readnext__lead {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .readnext__arrow {
+    grid-column: 3;
+    grid-row: 1 / span 2;
   }
 }
 
-.readnext__card:active {
-  transform: scale(0.98);
+@media (hover: hover) and (pointer: fine) {
+  .readnext__card:hover .readnext__name {
+    color: var(--deep);
+  }
+
+  .readnext__card:hover .readnext__arrow {
+    transform: translateX(6px);
+  }
+}
+
+.readnext__card:active .readnext__arrow {
+  transform: translateX(6px);
+}
+
+/* Reduced motion keeps the colour changes and drops the movement. */
+@media (prefers-reduced-motion: reduce) {
+  [data-rise],
+  .toc__mark,
+  .readnext__arrow,
+  .ahero__chips a {
+    transition: none;
+  }
+
+  .readnext__card .readnext__arrow,
+  .ahero__chips a:hover,
+  .ahero__chips a:active {
+    transform: none !important;
+  }
 }
 
 /* Print never waits for a reveal: blocks the reader had not scrolled to would print blank. */
